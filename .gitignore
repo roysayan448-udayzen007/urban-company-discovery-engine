@@ -1,0 +1,4 @@
+# local preview copies
+preview_apps_script/
+# scratch
+*.log

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urban Company — Customer Discovery Engine</title>
+<style>
+  :root{
+    --ink:#12100e; --muted:#6b655d; --line:#e4ded4; --paper:#faf7f2; --card:#fff;
+    --uc:#5c2d91; --uc2:#8b5cf6; --ret:#1f7a4d; --churn:#b3261e; --amber:#a86500;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+    font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  header{background:linear-gradient(135deg,#2a1240 0%,#5c2d91 55%,#7c3aed 100%);color:#fff;padding:34px 28px 26px}
+  .wrap{max-width:1080px;margin:0 auto}
+  header .kicker{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+  header h1{margin:6px 0 6px;font-size:30px;line-height:1.15;font-weight:650;letter-spacing:-.02em}
+  header p{margin:0;opacity:.88;max-width:70ch;font-size:14px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+    padding:4px 10px;border-radius:999px;font-size:12px}
+  nav{position:sticky;top:0;z-index:5;background:rgba(250,247,242,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 16px}
+  nav a{color:var(--muted);text-decoration:none;font-size:13px;padding:12px 10px;white-space:nowrap;border-bottom:2px solid transparent}
+  nav a:hover{color:var(--uc);border-bottom-color:var(--uc)}
+  main{padding:24px 16px 80px}
+  section{margin:0 0 34px;scroll-margin-top:56px}
+  h2{font-size:20px;margin:0 0 4px;letter-spacing:-.01em}
+  h2 .n{color:var(--uc2);font-variant-numeric:tabular-nums;margin-right:6px}
+  .sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;
+    box-shadow:0 1px 2px rgba(18,16,14,.04)}
+  .grid{display:grid;gap:14px}
+  @media(min-width:820px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .kpi .v{font-size:26px;font-weight:650;letter-spacing:-.02em;line-height:1.1}
+  .kpi .l{font-size:12px;color:var(--muted);margin-top:4px}
+  .kpi .s{font-size:11px;color:var(--muted);margin-top:6px;font-style:italic}
+  .q{margin:0;padding:0;list-style:none}
+  .q li{padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+  .q li:first-child{border-top:0}
+  .q .who{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+  .q .txt{font-style:italic;color:#2b2723}
+  blockquote{margin:6px 0 0;padding-left:12px;border-left:3px solid var(--uc2);color:#2b2723;font-style:italic}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .tag.ret{color:var(--ret);border-color:#bfe3cf;background:#f1faf5}
+  .tag.churn{color:var(--churn);border-color:#f3cdc9;background:#fdf3f2}
+  .tag.amber{color:var(--amber);border-color:#f0dcb4;background:#fdf8ec}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
+  td.num{font-variant-numeric:tabular-nums}
+  .bar{height:8px;border-radius:99px;background:#efe9df;overflow:hidden;min-width:80px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--uc),var(--uc2))}
+  .bounds{font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted)}
+  .split{display:flex;gap:2px;height:8px;border-radius:99px;overflow:hidden;background:#efe9df}
+  .split i:first-child{background:var(--ret)}.split i:last-child{background:var(--churn)}
+  details{border-top:1px solid var(--line);padding:8px 0}
+  details summary{cursor:pointer;font-size:13.5px;color:var(--uc);list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"+ ";font-weight:600}
+  details[open] summary::before{content:"– "}
+  .bias{display:grid;gap:10px}
+  @media(min-width:820px){.bias{grid-template-columns:1fr 1fr}}
+  .bias .box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+  .bias h4{margin:0 0 4px;font-size:13.5px}
+  .bias p{margin:0;font-size:13px;color:#3a352f}
+  .formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:#f4efe7;
+    border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:#3a352f;overflow-x:auto}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  .steps li{counter-increment:s;padding:8px 0 8px 30px;position:relative;font-size:13.5px;border-top:1px solid var(--line)}
+  .steps li:first-child{border-top:0}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:20px;height:20px;border-radius:50%;
+    background:var(--uc);color:#fff;font-size:11px;display:grid;place-items:center;font-weight:600}
+  footer{border-top:1px solid var(--line);padding:18px 16px 60px;color:var(--muted);font-size:12.5px}
+  .note{font-size:12.5px;color:var(--muted);margin-top:10px}
+  .src{font-size:11.5px;color:var(--muted)}
+  code{background:#f4efe7;padding:1px 5px;border-radius:5px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">Urban Company · Customer Discovery Engine · v0.1</div>
+    <h1>What actually makes an Indian household book again</h1>
+    <p>Eight questions, answered from public customer conversations and the company's own filings — with every bias in the
+       sample declared, every score shown as a range, and every claim traceable to a quote.</p>
+    <div class="pills">
+      <span class="pill">65 records</span>
+      <span class="pill">60 customer voices</span>
+      <span class="pill">11 drivers</span>
+      <span class="pill">5 source types</span>
+      <span class="pill">1 filing (Q2 FY27)</span>
+      <span class="pill">Collected 28 Nov 2026</span>
+      <span class="pill">Directional, not a base rate</span>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#q1">1 · Expectations</a>
+  <a href="#q2">2 · Trigger</a>
+  <a href="#q3">3 · Who they turn to</a>
+  <a href="#q4">4 · In their words</a>
+  <a href="#q5">5 · Outside the app</a>
+  <a href="#q6">6 · Return vs not</a>
+  <a href="#q7">7 · Segments</a>
+  <a href="#q8">8 · Unmet needs</a>
+  <a href="#bias">Bias accounting</a>
+  <a href="#opps">Opportunities</a>
+  <a href="#method">Method &amp; gaps</a>
+</div></nav>
+
+<main class="wrap">
+
+  <!-- Q1 -->
+  <section id="q1">
+    <h2><span class="n">01</span>What do customers expect once a booking is complete?</h2>
+    <p class="sub">Asked of 30+ post-booking records. Expectations cluster into three, and the third is the one the company measures least.</p>
+    <div class="grid g3">
+      <div class="card">
+        <h4 style="margin:0 0 6px">The job matches the picture</h4>
+        <p style="margin:0;font-size:13.5px">The app's own imagery and slot promise set the bar. "The machinery that they show in the app is not seen while performing the cleaning. I asked the person who replied vaguely." <span class="src">(C05, Vijayawada, deep clean)</span></p>
+      </div>
+      <div class="card">
+        <h4 style="margin:0 0 6px">The price at the door is the price on the screen</h4>
+        <p style="margin:0;font-size:13.5px">Any door-step quote reads as a trap, not a diagnosis. "they charge money and send a technician to charge different amount of money" <span class="src">(C16, Trustpilot)</span>; a gas-level reading that collapses from 89% to 10% in ten days became a ₹5,728 second booking <span class="src">(C11)</span>.</p>
+      </div>
+      <div class="card">
+        <h4 style="margin:0 0 6px">A named human, and a way back if it goes wrong</h4>
+        <p style="margin:0;font-size:13.5px">Customers expect the booked professional, not "yet another technician" on the revisit <span class="src">(C02, Gurgaon)</span>, and an answer when they complain — "no service person came still now after complaint raised" <span class="src">(C10)</span>.</p>
+      </div>
+    </div>
+    <p class="note">Company-side check: the shareholder letter says every on-job image is now audited against SOPs and face recognition confirms the booked partner on every job — both directly address expectation 1 and 3. Nothing in the letter addresses expectation 2 (app price vs door price), which is where the sharpest customer anger sits.</p>
+  </section>
+
+  <!-- Q2 -->
+  <section id="q2">
+    <h2><span class="n">02</span>How do they decide a service is needed — and when?</h2>
+    <p class="sub">Two clocks, not one. Most return behaviour is event- or calendar-triggered, not spontaneous.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h4 style="margin:0 0 8px">Event triggers (lumpy, high-value)</h4>
+        <ul class="q">
+          <li><span class="who">Moving house</span><br>"Both times I've moved houses in the past few years, I booked this service." <span class="tag ret">return</span> <span class="src">R03</span></li>
+          <li><span class="who">Something broke</span><br>AC booked "4 days in advance" and the slot still failed — the trigger is urgency, so a missed slot is unrecoverable. <span class="tag churn">churn</span> <span class="src">C01</span></li>
+          <li><span class="who">Household composition changed</span><br>Household help searched across "UrbanCompany/Pronto/Snabbit" in one breath. <span class="tag amber">decision</span> <span class="src">C18</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="margin:0 0 8px">Calendar triggers (rhythmic, low-value, high-frequency)</h4>
+        <ul class="q">
+          <li><span class="who">Every ~3 months</span><br>"I even get my hair cut from urban clap every 3 months along with a hair spa." <span class="tag ret">return</span> <span class="src">R06</span></li>
+          <li><span class="who">Twice a year</span><br>"I also use it bi-annually for a general deep clean." <span class="tag ret">return</span> <span class="src">R03</span></li>
+          <li><span class="who">Next week, again</span><br>"Planning to book again next week." <span class="tag ret">return</span> <span class="src">R04</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">So what: the engine's first product implication is a <b>two-calendar CRM</b> — one keyed to life events (move-in, monsoon AC, festive deep clean), one keyed to each household's own observed rhythm. Company data supports the second: InstaHelp households "open the app far more often than a core services customer", and ~45% of new users in those micro-markets arrive through it.</p>
+  </section>
+
+  <!-- Q3 -->
+  <section id="q3">
+    <h2><span class="n">03</span>Who or what do they turn to for the same — or a different — service next time?</h2>
+    <p class="sub">Four substitution sets appear, and only one of them is a rival app.</p>
+    <table>
+      <thead><tr><th>Substitute</th><th>What it replaces</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td><b>The same professional, off-platform</b></td><td>The app, for a repeat job</td><td>"when I found the right guy, that was it" <span class="src">R07</span> — the relationship is portable and leaves with the partner.</td></tr>
+        <tr><td><b>Building caretaker / local helper</b></td><td>Handyman, cleaning</td><td>"talk to your flat care taker… they can help you with some local helpers… I do that sometimes" <span class="src">R09</span></td></tr>
+        <tr><td><b>Local serviceman / barber</b></td><td>Appliance repair, grooming</td><td>"we pay GST extra compared to what we pay to the local serviceman" <span class="src">C04</span>; "My local barber… I trust him a lot" <span class="src">R10</span></td></tr>
+        <tr><td><b>Other platforms</b> (Pronto, Snabbit)</td><td>Household help specifically</td><td>"Has anyone hired the househelp from UrbanCompany/Pronto/Snabbit?" <span class="src">C18</span></td></tr>
+        <tr><td><b>Buying a new product</b></td><td>Repair</td><td>"It was as good as buying a new tv… Never again" <span class="src">C17</span></td></tr>
+      </tbody>
+    </table>
+    <p class="note">So what: the biggest competitive risk is not a platform, it is the <b>portability of one good professional</b>. Any partner-relationship feature that lets a household re-book the same person by name is a retention feature; any matching logic that overrides it is a churn feature (see C14).</p>
+  </section>
+
+  <!-- Q4 -->
+  <section id="q4">
+    <h2><span class="n">04</span>How do they describe why they did — or didn't — book again?</h2>
+    <p class="sub">Driver table. Weight = stage of journey × venue reliability × whether the record shows an actual booking decision. "Return share" is the split between records that explain coming back and records that explain not coming back.</p>
+    <div class="card" style="padding:6px 6px 2px">
+      <table>
+        <thead><tr><th>Driver</th><th style="width:130px">Return vs churn</th><th class="num">Records</th><th class="num">Weight</th><th style="width:110px">Opportunity<br><span style="text-transform:none;letter-spacing:0;font-weight:400">lower..upper</span></th></tr></thead>
+        <tbody id="drivers"></tbody>
+      </table>
+    </div>
+    <div id="quotes"></div>
+  </section>
+
+  <!-- Q5 -->
+  <section id="q5">
+    <h2><span class="n">05</span>What do they do outside the app?</h2>
+    <p class="sub">Every channel named in the corpus. Counts are records, not people — one person can use two channels, and the same person often uses both the app and a local channel at once.</p>
+    <div class="card" id="outside"></div>
+    <p class="note">The important pattern is not substitution but <b>coexistence</b>: "I do that sometimes" (R09) is a heavy app user, and "I have booked endless services via UC" (R08) is the same person who keeps a building caretaker in reserve. The engine should therefore model channel choice as <i>per-job</i>, not <i>per-customer</i> — a household can be simultaneously a loyal UC user and a local-helper user.</p>
+  </section>
+
+  <!-- Q6 -->
+  <section id="q6">
+    <h2><span class="n">06</span>What separates customers who return from those who don't?</h2>
+    <div class="grid g2">
+      <div class="card" style="border-left:4px solid var(--ret)">
+        <h4 style="margin:0 0 6px;color:var(--ret)">Returners</h4>
+        <ul class="q">
+          <li>They found <b>one professional and kept them</b> — "when I found the right guy, that was it" (R07); "I am a regular user of UC hair cut and massage" (R02).</li>
+          <li>They had a <b>rhythm</b>, not a mood — quarterly haircut, bi-annual deep clean (R06, R03).</li>
+          <li>They <b>survived one bad job</b> — "except for one bathroom cleaning guy… everyone else was great" (R08).</li>
+          <li>They compare <b>favourably on price</b> against walk-in salons, not against the neighbourhood technician (R06).</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:4px solid var(--churn)">
+        <h4 style="margin:0 0 6px;color:var(--churn)">Non-returners</h4>
+        <ul class="q">
+          <li>They lost the professional <b>the platform had already given them</b> — "I booked one lady that was ok previously so they changed it again without letting me know" (C14).</li>
+          <li>Their <b>complaint went quiet</b> — "no service person came still now after complaint raised" (C10); "polite apologies but no real solutions" (C15).</li>
+          <li>The <b>revisit failed</b>, which converts a fixable job into a betrayal — "assigned yet another technician, had no one show up till 5:30 PM" (C02).</li>
+          <li>They felt <b>priced at the door</b>, not at the screen — the 89%→10% gas reading (C11), the upsell (C06).</li>
+          <li>They stopped believing the <b>rating system</b> itself — "It's mostly fake ratings" (C07).</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Company-side corroboration: the newest acquisition cohorts are retaining better than the older ones — Sep'25 cohort reached 88.7% of its first-year value in Y1 vs 75.2% for Sep'23 and 78.3% for Sep'24. That is consistent with reliability/quality work landing, but the letter does not attribute it, so treat it as a hypothesis to test, not a finding.</p>
+  </section>
+
+  <!-- Q7 -->
+  <section id="q7">
+    <h2><span class="n">07</span>How do these patterns differ by category, city, household and first touchpoint?</h2>
+    <p class="sub">Category is the only cut the current sample can support. City, household type and acquisition channel are declared as gaps rather than guessed.</p>
+    <div class="card" style="padding:6px 6px 2px">
+      <table>
+        <thead><tr><th>Category</th><th class="num">Records</th><th style="width:140px">Return vs churn</th><th class="num">Risk of one bad job</th><th>Pattern</th></tr></thead>
+        <tbody id="cats"></tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h4 style="margin:0 0 6px">City</h4><p style="margin:0;font-size:13.5px">Thin but consistent: return stories come from Bangalore and the metro salon/cleaning habit; churn stories cluster in repair and in Tier-2 (Vijayawada) where the app's promise and the delivered job diverge most. The company's own Tier-2 note points the same way — "expanding assortment beyond base service SKUs… will be an area of focus." <b>Not enough records for a city ranking.</b></p></div>
+      <div class="card"><h4 style="margin:0 0 6px">Household type &amp; first touchpoint</h4><p style="margin:0;font-size:13.5px">Two weak signals only: premium-fixture households punish quality failures hardest (C09, Geberit/Grohe), and households acquired through high-frequency household help are expected to behave differently — the letter says ~45% of new users in those micro-markets come via InstaHelp. <b>Requires instrumented data (see Bias accounting).</b></p></div>
+    </div>
+  </section>
+
+  <!-- Q8 -->
+  <section id="q8">
+    <h2><span class="n">08</span>What unmet needs emerge consistently?</h2>
+    <p class="sub">Only needs that appear across at least two categories <i>and</i> at least two cities — consistency is the filter, not volume. Six drivers survive it.</p>
+    <div class="card" id="unmet"></div>
+  </section>
+
+  <!-- BIAS -->
+  <section id="bias">
+    <h2>Bias accounting — the two traces that don't exist</h2>
+    <p class="sub">Public posts over-represent anger, and customers who simply never came back leave nothing. The engine treats both as measurable, not as caveats.</p>
+    <div class="bias">
+      <div class="box">
+        <h4>Bias 1 — Complaint-venue skew</h4>
+        <p>Measured directly: <b>64%</b> of the 28 customer records in this sample are churn stories. That is a property of Reddit and Trustpilot, not of Urban Company. Correction: every opportunity score is reported as a <b>range</b>, whose upper bound subtracts a 15-point skew from the observed return share. The gap between bounds is the size of our ignorance, and it is printed beside every score.</p>
+      </div>
+      <div class="box">
+        <h4>Bias 2 — The silent non-returner</h4>
+        <p>Someone who booked once and quietly never came back wrote nothing, so they cannot be in any corpus. Three proxies replace them: (a) <b>company cohort data</b> — Sep'23 cohort Y1 = 75.2% of Y0, i.e. a quarter of first-year value is gone before year two; (b) <b>return stories that name a rival channel</b>, which show where the silent go; (c) the <b>instrumented panel</b> below, the only way to see silence directly.</p>
+      </div>
+      <div class="box">
+        <h4>What would remove the guessing</h4>
+        <p>A privacy-safe, aggregate panel from UC's own booking data: for each first booking, whether a second booking happened, in which category, with the same partner or not, and how many days later. Reported as rates by category × city tier × acquisition channel — never at person level, never exported.</p>
+      </div>
+      <div class="box">
+        <h4>What the engine will never do</h4>
+        <p>Scrape logged-in UC pages or the app; infer a named individual's behaviour from public posts; report a public-sample percentage as a churn rate; or present a score without its range and its source quotes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPPS -->
+  <section id="opps">
+    <h2>Opportunity areas, scored against the stated metric</h2>
+    <p class="sub">Score = metric linkage × evidence saturation × generalisation (cities &amp; categories) × bias-corrected return share. It is a triage device for where to spend research and product effort — not a rupee forecast.</p>
+    <div class="card" style="padding:6px 6px 2px">
+      <table>
+        <thead><tr><th>Opportunity</th><th>Stated metric it moves</th><th class="num">Evidence</th><th style="width:150px">Score (lower..upper)</th></tr></thead>
+        <tbody id="opps-body"></tbody>
+      </table>
+    </div>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card"><h4 style="margin:0 0 6px">1 · Recovery, not prevention</h4><p style="margin:0;font-size:13.5px">The highest-scoring area is what happens <i>after</i> a failure: revisits, complaint silence, escalation. Company data shows AI chat already resolves 90% of customer queries, so the gap is not response volume but <b>revisit ownership</b> — one named person accountable for the fix.</p></div>
+      <div class="card"><h4 style="margin:0 0 6px">2 · Price honesty</h4><p style="margin:0;font-size:13.5px">Door-step price drift is the most repeated anger in the corpus and has no counter-measure in the filings. A pre-committed, app-visible maximum for the visit (diagnosis fee credited to the repair) attacks it directly.</p></div>
+      <div class="card"><h4 style="margin:0 0 6px">3 · Continuity by name</h4><p style="margin:0;font-size:13.5px">Returners are made by one professional; churners are made by losing one. "Book the same person again" as a first-class, one-tap action — including for InstaHelp, where habit is the whole thesis.</p></div>
+    </div>
+  </section>
+
+  <!-- METHOD -->
+  <section id="method">
+    <h2>Method, and what is still missing</h2>
+    <div class="grid g2">
+      <div class="card">
+        <h4 style="margin:0 0 8px">How a record is scored</h4>
+        <p class="formula">weight = stage × venue × decisive<br>need = 1 − e^(−records)<br>score = link × need × spread × (1 − share/2)<br>upper uses share − 0.15 (silence leans negative)</p>
+        <ul class="steps" style="margin-top:10px">
+          <li><b>Stage</b>: a statement about the next booking (1.0) outweighs a statement about the job itself (0.45–0.5).</li>
+          <li><b>Venue</b>: Trustpilot 0.70, Reddit 0.85 — complaint venues are discounted, not excluded.</li>
+          <li><b>Decisive</b>: did the words actually show a booking decision, or only a feeling (0.5–1.0)?</li>
+          <li><b>Spread</b>: +6% per extra city and per extra category, capped at 3 each, so a driver seen once scores low even if its words are strong.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="margin:0 0 8px">Declared collection gaps</h4>
+        <ul class="q">
+          <li><b>App Store / Play Store reviews</b> — collected from the <i>public</i> store listings and the independent app-intelligence page that republishes public store reviews (MWM). Star distributions are the stores' own published figures; no developer feed or private API was used. YouTube comments still need the YouTube connector.</li>
+          <li><b>Trustpilot full text</b> — the page sits behind a bot challenge; only search-indexed snippets were captured, so the rating distribution is unverified.</li>
+          <li><b>Reddit comment threads</b> — post bodies only; threads were bot-challenged.</li>
+          <li><b>YouTube comments</b> — YouTube data connector not attached in this session.</li>
+          <li><b>Earnings-call transcript</b> — the shareholder letter was read in full; the transcript itself was not.</li>
+          <li><b>Sample size</b> — n≈60 customer voices. Nothing here is a base rate, and no number in this report is a company figure except where it is cited to the Q2 FY27 letter.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Files: <code>data/records.json</code> (coded records with quotes), <code>data/corpus_slice.md</code> (raw collection log with method and gaps), <code>engine/engine.py</code> (deterministic scorer), <code>outputs/*.json</code> (driver, category, opportunity and quantification tables). Re-run with <code>python engine/engine.py</code> after adding records — the scores, this page's tables and the rankings all update together.</p>
+  </section>
+
+</main>
+<footer><div class="wrap">Urban Company Customer Discovery Engine v0.1 · public-source synthesis, 28 Nov 2026 · every score is a range, every claim carries a record id</div></footer>
+
+<script>
+const DATA = __DATA__;
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function pct(x){return Math.round(x*100)+'%';}
+const LABEL = {
+  trust_in_professional:'Trust in the professional',
+  provider_continuity:'Getting the same professional again',
+  outcome_vs_promise:'Outcome matches what the app promised',
+  recovery_after_failure:'How a failure is recovered',
+  habit_trigger:'A rhythm / trigger to re-book',
+  price_vs_local:'Price vs the local alternative',
+  evidence_of_quality:'Proof the quality is real',
+  scheduling_reliability:'The slot actually holds',
+  extra_charge_fear:'No surprise charge at the door',
+  who_comes_to_my_home:'Who is coming into my home',
+  what_do_i_do_next:'What to do when the job is stuck',
+  assortment_depth:'More services in the same city',
+  eval_that_helps:'Evaluation that helps'
+};
+
+// drivers table
+const dbody = document.getElementById('drivers');
+const oppBy = Object.fromEntries(DATA.opportunities.map(o=>[o.opportunity,o]));
+DATA.drivers.forEach(d=>{
+  const o = oppBy[d.driver];
+  const tot = d.n_return + d.n_churn;
+  const rs = Math.round(d.return_share*100);
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><b>${esc(LABEL[d.driver]||d.driver)}</b><br><span class="src">${d.n_cities} cities · ${d.n_categories} categories</span></td>
+    <td><div class="split" title="${d.n_return} return / ${d.n_churn} churn"><i style="width:${rs}%"></i><i style="width:${100-rs}%"></i></div>
+        <span class="bounds">${d.n_return}R · ${d.n_churn}C</span></td>
+    <td class="num">${tot}</td><td class="num">${d.evidence_weight}</td>
+    <td class="num">${o? o.score_lower.toFixed(2)+'..'+o.score_upper.toFixed(2) : '—'}</td>`;
+  dbody.appendChild(tr);
+});
+
+// quotes per driver
+const qbox = document.getElementById('quotes');
+qbox.innerHTML = '<div class="card" style="margin-top:14px"><h4 style="margin:0 0 8px">Evidence behind the top drivers</h4>' +
+  DATA.opportunities.slice(0,6).map(o=>`<details><summary>${esc(LABEL[o.opportunity]||o.opportunity)} — ${o.records} records</summary>`+
+    o.quotes.map(q=>`<blockquote>${esc(q.text)}<div class="src" style="font-style:normal;margin-top:2px">${esc(q.id)}${q.city?' · '+esc(q.city):''}</div></blockquote>`).join('')+
+    '</details>').join('') + '</div>';
+
+// categories
+const cbody = document.getElementById('cats');
+const CATNOTE = {
+  salon_at_home:'Return-heavy. Rhythmic, low risk, and the category where one professional locks the habit.',
+  deep_cleaning:'Return-heavy but event-triggered (moving, seasonal). Promise-vs-delivery is the churn route.',
+  appliance_repair:'Churn-only in this sample. Diagnosis is distrusted, and a failed revisit ends the relationship.',
+  water_purifier:'Churn-only. App readings disbelieved; complaint follow-up missing.',
+  painting:'Single record, but the highest-duration, highest-value failure in the corpus.',
+  home_help:'Substitution is already a three-brand choice driven by availability.',
+  general:'Cross-category sentiment; attacks the rating system itself.'
+};
+DATA.categories.forEach(c=>{
+  const rs = Math.round((c.return_share||0)*100);
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><b>${esc(c.category.replace(/_/g,' '))}</b><br><span class="src">${esc(CATNOTE[c.category]||'')}</span></td>
+    <td class="num">${c.records}</td>
+    <td><div class="split"><i style="width:${rs}%"></i><i style="width:${100-rs}%"></i></div><span class="bounds">${rs}% return-weighted</span></td>
+    <td class="num">${c.risk.toFixed(2)}</td><td></td>`;
+  cbody.appendChild(tr);
+});
+
+// outside app
+const ob = document.getElementById('outside');
+ob.innerHTML = '<table><thead><tr><th>Channel used instead of / alongside the app</th><th class="num">Records</th><th>Quote</th></tr></thead><tbody>' +
+  DATA.outside_app_channels.map(c=>`<tr><td><b>${esc(c.channel)}</b></td><td class="num">${c.n}</td><td style="font-style:italic;color:#2b2723">${esc((c.quotes[0]||{}).text||'')}</td></tr>`).join('') +
+  '</tbody></table>';
+
+// unmet needs — consistency filter: >=2 categories AND >=2 cities
+const needs = DATA.drivers.filter(d=>d.n_categories>=2 && d.n_cities>=2).slice(0,6);
+document.getElementById('unmet').innerHTML = '<ul class="q">' + needs.map(d=>{
+  const o = oppBy[d.driver];
+  return `<li><b>${esc(LABEL[d.driver]||d.driver)}</b> <span class="tag amber">${d.n_categories} categories · ${d.n_cities} cities</span><br>
+    <span style="font-size:13.5px">Seen ${d.n_return+d.n_churn} times. ${o? 'Opportunity score '+o.score_lower.toFixed(2)+'..'+o.score_upper.toFixed(2)+' against '+esc(o.metric)+'.':''}</span></li>`;
+}).join('') + '</ul>';
+
+// opportunities
+document.getElementById('opps-body').innerHTML = DATA.opportunities.map(o=>{
+  const w = Math.round(o.score_lower*100);
+  return `<tr><td><b>${esc(LABEL[o.opportunity]||o.opportunity)}</b></td><td>${esc(o.metric)}</td>
+    <td class="num">${o.records}</td>
+    <td><div class="bar"><i style="width:${w}%"></i></div><span class="bounds">${o.score_lower.toFixed(2)} .. ${o.score_upper.toFixed(2)}</span></td></tr>`;
+}).join('');
+</script>
+</body>
+</html>

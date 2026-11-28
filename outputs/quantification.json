@@ -1,0 +1,137 @@
+{
+  "quantification": {
+    "records_total": 65,
+    "customer_records": 60,
+    "churn_records": 44,
+    "return_records": 16,
+    "share_of_customer_records_that_are_churn": 0.733,
+    "note": "This share is an artefact of the venues, not a churn rate. Reddit and Trustpilot are complaint venues. Use it only to size the bias, never as a KPI.",
+    "ground_truth": [
+      {
+        "metric": "Consolidated cohort NTV retention, Sep'25 cohort, Y1 (% of Y0)",
+        "value": 88.7,
+        "source": "UC shareholder letter Q2 FY27, p.5"
+      },
+      {
+        "metric": "Consolidated cohort NTV retention, Sep'23 cohort, Y1 (% of Y0)",
+        "value": 75.2,
+        "source": "UC shareholder letter Q2 FY27, p.5"
+      },
+      {
+        "metric": "India Core NTV per annual transacting user, YoY",
+        "value": "+3.2%",
+        "source": "UC shareholder letter Q2 FY27, p.7 (Q4 answer)"
+      },
+      {
+        "metric": "InstaHelp net order value, Q1→Q2 FY27",
+        "value": "₹138 → ₹114",
+        "source": "UC shareholder letter Q2 FY27, p.10"
+      }
+    ]
+  },
+  "outside_app_channels": [
+    {
+      "channel": "Local provider (neighbourhood technician/barber/helper)",
+      "n": 4,
+      "named_as": [
+        "local barber",
+        "local helper",
+        "local service provider (commission gap)",
+        "local serviceman"
+      ],
+      "quotes": [
+        {
+          "id": "R09",
+          "text": "If your job is still pending… talk to your flat care taker… they can help you with some local helpers and you may tip him or her. I do that sometimes."
+        },
+        {
+          "id": "R10",
+          "text": "My local barber. He doesn't know any language other than Hindi. I trust him a lot. Always gives best results."
+        }
+      ]
+    },
+    {
+      "channel": "Other platform (house help)",
+      "n": 2,
+      "named_as": [
+        "Pronto",
+        "Snabbit"
+      ],
+      "quotes": [
+        {
+          "id": "C18",
+          "text": "Has anyone hired the househelp from UrbanCompany/Pronto/Snabbit?"
+        },
+        {
+          "id": "C18",
+          "text": "Has anyone hired the househelp from UrbanCompany/Pronto/Snabbit?"
+        }
+      ]
+    },
+    {
+      "channel": "Offline salon/parlour replaced by at-home",
+      "n": 1,
+      "named_as": [
+        "walk-in salon abandoned"
+      ],
+      "quotes": [
+        {
+          "id": "R07",
+          "text": "I hv not gone to the salon in 3 years! Yes there were few times where really bad barbers came. But then when I found the right guy, that was it"
+        }
+      ]
+    },
+    {
+      "channel": "Building/housing-society ecosystem",
+      "n": 1,
+      "named_as": [
+        "building caretaker"
+      ],
+      "quotes": [
+        {
+          "id": "R09",
+          "text": "If your job is still pending… talk to your flat care taker… they can help you with some local helpers and you may tip him or her. I do that sometimes."
+        }
+      ]
+    },
+    {
+      "channel": "Bought a new product instead of repairing",
+      "n": 1,
+      "named_as": [
+        "bought new product instead of repairing"
+      ],
+      "quotes": [
+        {
+          "id": "C17",
+          "text": "It was as good as buying a new tv… Never again."
+        }
+      ]
+    },
+    {
+      "channel": "Word of mouth (recommend/ask family & friends)",
+      "n": 1,
+      "named_as": [
+        "referral to relatives and friends"
+      ],
+      "quotes": [
+        {
+          "id": "A12",
+          "text": "I had an excellent experience with her Gelle… I would definitely recommend her to my relatives, friends, and anyone looking for excellent service"
+        }
+      ]
+    },
+    {
+      "channel": "Employer-provided technician",
+      "n": 1,
+      "named_as": [
+        "office technician"
+      ],
+      "quotes": [
+        {
+          "id": "S01",
+          "text": "Its supposed to trustworthy and a hussle free process for the end user. Instead, they try to milk as much as they can. I got scammed two times initially, and now only depend on our office technician even if its delayed a bit."
+        }
+      ]
+    }
+  ]
+}

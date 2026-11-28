@@ -1,0 +1,1120 @@
+{
+  "version": "0.2",
+  "collected": "2026-11-28",
+  "method": "web_search of search-indexed public pages; web_fetch of UC investor documents, the App Store listing via MWM (independent app-intelligence page showing public store reviews), Google Play public pages, Trustpilot and PissedConsumer public review pages. No logged-in UC page, app screen or app-store developer feed accessed. Reddit threads are bot-challenged, so Reddit content is what the search index carries.",
+  "records": [
+    {
+      "id": "L1",
+      "source": "shareholder_letter",
+      "role": "ground_truth",
+      "city": null,
+      "category": "general",
+      "stage": "return_decision",
+      "polarity": "R",
+      "quote": "Cohort NTV retention (consolidated services): Sep'25 cohort Y1 = 88.7% of Y0; Sep'24 = 78.3%; Sep'23 = 75.2%.",
+      "drivers": [],
+      "channels_outside_app": [],
+      "note": "Best available return-behaviour baseline. Y0 = TTM of acquisition; Y1 = following 12 months."
+    },
+    {
+      "id": "L2",
+      "source": "shareholder_letter",
+      "role": "ground_truth",
+      "city": null,
+      "category": "general",
+      "stage": "return_decision",
+      "polarity": "R",
+      "quote": "India Consumer Services: NTV per annual transacting user up 3.2% YoY; first-time users ~0.76 Mn (+28% YoY).",
+      "drivers": [],
+      "channels_outside_app": [],
+      "note": "Spend per retained user is growing slowly; the growth is coming from more users, not deeper wallets."
+    },
+    {
+      "id": "L3",
+      "source": "shareholder_letter",
+      "role": "ground_truth",
+      "city": null,
+      "category": "general",
+      "stage": "pre_booking",
+      "polarity": "R",
+      "quote": "Tier 2 cities NTV +37% YoY. 'The next lever is repeat behaviour: expanding assortment beyond base service SKUs in these cities will be an area of focus.'",
+      "drivers": [
+        "assortment_depth"
+      ],
+      "channels_outside_app": [],
+      "note": "Company itself names repeat in Tier 2 as the next lever — this engine's Q8 work should feed it."
+    },
+    {
+      "id": "L4",
+      "source": "shareholder_letter",
+      "role": "ground_truth",
+      "city": null,
+      "category": "home_help",
+      "stage": "pre_booking",
+      "polarity": "R",
+      "quote": "InstaHelp: ~45% of new users to the platform in those micro-markets come through it; NOV fell ₹138 → ₹114; loss/order ₹(279).",
+      "drivers": [
+        "habit_trigger"
+      ],
+      "channels_outside_app": [],
+      "note": "Highest-frequency entry point; if habit forms here, repeat for core categories follows."
+    },
+    {
+      "id": "L5",
+      "source": "shareholder_letter",
+      "role": "ground_truth",
+      "city": null,
+      "category": "general",
+      "stage": "pre_booking",
+      "polarity": "R",
+      "quote": "Instant fulfilment (30–60 min) shows lower cancellation rates; 'too early to quantify Instant's impact on frequency and repeat'.",
+      "drivers": [
+        "scheduling_reliability"
+      ],
+      "channels_outside_app": [],
+      "note": "An explicit company-level evidence gap that this engine should help close."
+    },
+    {
+      "id": "R01",
+      "source": "reddit",
+      "role": "customer",
+      "city": "Bangalore",
+      "category": "salon_at_home",
+      "stage": "return_decision",
+      "polarity": "R",
+      "quote": "I've used it frequently for hair cut/shave. I find them quite professional and timely.",
+      "drivers": [
+        "provider_continuity",
+        "trust_in_professional"
+      ],
+      "channels_outside_app": [],
+      "note": "r/bangalore 'Does anyone use urban company here?'",
+      "decisive": 1.0
+    },
+    {
+      "id": "R02",
+      "source": "reddit",
+      "role": "customer",
+      "city": "Bangalore",
+      "category": "salon_at_home",
+      "stage": "return_decision",
+      "polarity": "R",
+      "quote": "I am a regular user of UC hair cut and massage services, no complaints about etiquette or behaviour",
+      "drivers": [
+        "provider_continuity",
+        "trust_in_professional"
+      ],
+      "channels_outside_app": [],
+      "note": "r/bangalore 'Urban company executive unprofessional as hell'",
+      "decisive": 1.0
+    },
+    {
+      "id": "R03",
+      "source": "reddit",
+      "role": "customer",
+      "city": "Bangalore",
+      "category": "deep_cleaning",
+      "stage": "return_decision",
+      "polarity": "R",
+      "quote": "Both times I've moved houses in the past few years, I booked this service. I also use it bi-annually for a general deep clean. Always received extremely professional and skilled workers.",
+      "drivers": [
+        "habit_trigger",
+        "outcome_vs_promise",
+        "trust_in_professional"
+      ],
+      "channels_outside_app": [],
+      "note": "Repeat is event-triggered (moving house, seasonal), not monthly. Big implication for CRM timing.",
+      "decisive": 1.0
+    },
+    {
+      "id": "R04",
+      "source": "reddit",
+      "role": "customer",
+      "city": "Bangalore",
+      "category": "deep_cleaning",
+      "stage": "return_decision",
+      "polarity": "R",
+      "quote": "Tried their service multiple times. It was always a good experience. Planning to book again next week.",
+      "drivers": [
+        "outcome_vs_promise",
+        "habit_trigger"
+      ],
+      "channels_outside_app": [],
+      "note": "r/bangalore 'Urban Clap for home cleaning'",
+      "decisive": 1.0
+    },
+    {
+      "id": "R05",
+      "source": "reddit",
+      "role": "customer",
+      "city": "Bangalore",
+      "category": "salon_at_home",
+      "stage": "return_decision",
+      "polarity": "R",
+      "quote": "Hair styling was good, have taken this service a couple of times. Never been disappointed.",
+      "drivers": [
+        "provider_continuity"
+      ],
+      "channels_outside_app": [],
+      "note": "r/bangalore",
+      "decisive": 0.8
+    },
+    {
+      "id": "R06",
+      "source": "reddit",
+      "role": "customer",
+      "city": null,
+      "category": "salon_at_home",
+      "stage": "return_decision",
+      "polarity": "R",
+      "quote": "I even get my hair cut from urban clap every 3 months along with a hair spa and it's always an amazing experience.",
+      "drivers": [
+        "habit_trigger",
+        "price_vs_local",
+        "provider_continuity"
+      ],
+      "channels_outside_app": [],
+      "note": "r/TwoXIndia 'Why are indian beauty salon like this?' — compares favourably to walk-in salons on price.",
+      "decisive": 1.0
+    },
+    {
+      "id": "R07",
+      "source": "reddit",
+      "role": "customer",
+      "city": "Thane/Mumbai",
+      "category": "salon_at_home",
+      "stage": "return_decision",
+      "polarity": "R",
+      "quote": "I hv not gone to the salon in 3 years! Yes there were few times where really bad barbers came. But then when I found the right guy, that was it",
+      "drivers": [
+        "provider_continuity"
+      ],
+      "channels_outside_app": [
+        "walk-in salon abandoned"
+      ],
+      "note": "The single clearest return mechanism in the corpus: finding one professional locks the habit.",
+      "decisive": 1.0
+    },
+    {
+      "id": "R08",
+      "source": "reddit",
+      "role": "customer",
+      "city": "Bangalore",
+      "category": "general",
+      "stage": "return_decision",
+      "polarity": "R",
+      "quote": "I have booked endless services via UC, and except for one bathroom cleaning guy, who was on Whatsapp and calls the entire time, and did a pathetic job, everyone else was great",
+      "drivers": [
+        "recovery_after_failure",
+        "trust_in_professional"
+      ],
+      "channels_outside_app": [],
+      "note": "One bad job did NOT break the relationship — a counter-example to 'one bad job = churn'.",
+      "decisive": 1.0
+    },
+    {
+      "id": "R09",
+      "source": "reddit",
+      "role": "customer",
+      "city": "Bangalore",
+      "category": "general",
+      "stage": "pre_booking",
+      "polarity": "R",
+      "quote": "If your job is still pending… talk to your flat care taker… they can help you with some local helpers and you may tip him or her. I do that sometimes.",
+      "drivers": [
+        "who_comes_to_my_home",
+        "what_do_i_do_next"
+      ],
+      "channels_outside_app": [
+        "building caretaker",
+        "local helper"
+      ],
+      "note": "Same person uses both channels; the substitute is the building ecosystem, not a rival app.",
+      "decisive": 0.7
+    },
+    {
+      "id": "R10",
+      "source": "reddit",
+      "role": "customer",
+      "city": null,
+      "category": "salon_at_home",
+      "stage": "pre_booking",
+      "polarity": "R",
+      "quote": "My local barber. He doesn't know any language other than Hindi. I trust him a lot. Always gives best results.",
+      "drivers": [
+        "trust_in_professional",
+        "who_comes_to_my_home"
+      ],
+      "channels_outside_app": [
+        "local barber"
+      ],
+      "note": "Adjacent market (not UC) — shows what 'trust' means to the customer in their words.",
+      "decisive": 0.9
+    },
+    {
+      "id": "C01",
+      "source": "reddit",
+      "role": "customer",
+      "city": null,
+      "category": "appliance_repair",
+      "stage": "post_service",
+      "polarity": "C",
+      "quote": "booked this AC repair 4 days in advance… ended up feeling like I was being held hostage by Urban Company",
+      "drivers": [
+        "scheduling_reliability",
+        "outcome_vs_promise",
+        "recovery_after_failure"
+      ],
+      "channels_outside_app": [],
+      "note": "r/india, 452 votes, 65 comments",
+      "decisive": 0.9
+    },
+    {
+      "id": "C02",
+      "source": "reddit",
+      "role": "customer",
+      "city": "Gurgaon",
+      "category": "appliance_repair",
+      "stage": "resolution",
+      "polarity": "C",
+      "quote": "booked a second revisit for yesterday, 3:30 PM, and despite waiting for 2 hours and getting assigned yet another technician, had no one show up till 5:30 PM",
+      "drivers": [
+        "recovery_after_failure",
+        "scheduling_reliability",
+        "provider_continuity"
+      ],
+      "channels_outside_app": [],
+      "note": "r/gurgaon — the revisit itself is where trust dies",
+      "decisive": 1.0
+    },
+    {
+      "id": "C03",
+      "source": "reddit",
+      "role": "customer",
+      "city": "Mumbai",
+      "category": "painting",
+      "stage": "in_service",
+      "polarity": "C",
+      "quote": "no matter what I book and I've booked many services in the last four weeks. It's become laughable.",
+      "drivers": [
+        "outcome_vs_promise",
+        "recovery_after_failure"
+      ],
+      "channels_outside_app": [],
+      "note": "r/mumbai full-home painting — high-value, long-duration category; failure is systemic not one-off",
+      "decisive": 0.7
+    },
+    {
+      "id": "C04",
+      "source": "reddit",
+      "role": "customer",
+      "city": "Hyderabad",
+      "category": "appliance_repair",
+      "stage": "post_service",
+      "polarity": "C",
+      "quote": "I did not feel the kind of assurance/comfort expected from Urban Company… we pay GST extra compared to what we pay to the local serviceman",
+      "drivers": [
+        "trust_in_professional",
+        "price_vs_local"
+      ],
+      "channels_outside_app": [
+        "local serviceman"
+      ],
+      "note": "r/hyderabad — explicit comparison to the local alternative including tax",
+      "decisive": 0.6
+    },
+    {
+      "id": "C05",
+      "source": "reddit",
+      "role": "customer",
+      "city": "Vijayawada",
+      "category": "deep_cleaning",
+      "stage": "in_service",
+      "polarity": "C",
+      "quote": "the machinery that they show in the app is not seen while performing the cleaning. I asked the person who replied vaguely.",
+      "drivers": [
+        "outcome_vs_promise",
+        "evidence_of_quality"
+      ],
+      "channels_outside_app": [],
+      "note": "Tier 2 city; the promise is made by the app's own imagery — a product problem, not a partner problem",
+      "decisive": 0.5
+    },
+    {
+      "id": "C06",
+      "source": "reddit",
+      "role": "customer",
+      "city": "Delhi",
+      "category": "salon_at_home",
+      "stage": "in_service",
+      "polarity": "C",
+      "quote": "Beautician was trying to upsell the whole… (time)",
+      "drivers": [
+        "extra_charge_fear",
+        "trust_in_professional"
+      ],
+      "channels_outside_app": [],
+      "note": "r/delhi, 634 votes — highest-engagement record in the slice",
+      "decisive": 0.6
+    },
+    {
+      "id": "C07",
+      "source": "reddit",
+      "role": "customer",
+      "city": null,
+      "category": "general",
+      "stage": "post_service",
+      "polarity": "C",
+      "quote": "It's mostly fake ratings. Their service is nothing but pathetic and non reliable… the UC itself is doing nothing but making commission for being mediator.",
+      "drivers": [
+        "evidence_of_quality",
+        "trust_in_professional"
+      ],
+      "channels_outside_app": [],
+      "note": "r/india — attacks the rating system itself, which is the mechanism the engine relies on",
+      "decisive": 0.7
+    },
+    {
+      "id": "C08",
+      "source": "reddit",
+      "role": "customer",
+      "city": "Pune",
+      "category": "salon_at_home",
+      "stage": "churn_decision",
+      "polarity": "C",
+      "quote": "Total waste of money. I got it done once in Thane, never again.",
+      "drivers": [
+        "outcome_vs_promise"
+      ],
+      "channels_outside_app": [],
+      "note": "r/pune men's grooming",
+      "decisive": 1.0
+    },
+    {
+      "id": "C09",
+      "source": "trustpilot",
+      "role": "customer",
+      "city": null,
+      "category": "deep_cleaning",
+      "stage": "post_service",
+      "polarity": "C",
+      "quote": "applied incorrect chemical on all faucets and chrome plates that damaged the polish of my Geberit and Grohe branded bathroom fittings. Never book a bathroom cleaning service from them.",
+      "drivers": [
+        "outcome_vs_promise",
+        "trust_in_professional",
+        "evidence_of_quality"
+      ],
+      "channels_outside_app": [],
+      "note": "Trustpilot urbancompany.com — damage to premium fixtures; brand-sensitive household",
+      "decisive": 1.0
+    },
+    {
+      "id": "C10",
+      "source": "trustpilot",
+      "role": "customer",
+      "city": null,
+      "category": "water_purifier",
+      "stage": "resolution",
+      "polarity": "C",
+      "quote": "Within two days my water purifier become complaint after service… no service person came still now after complaint raised",
+      "drivers": [
+        "recovery_after_failure",
+        "scheduling_reliability"
+      ],
+      "channels_outside_app": [],
+      "note": "Silence after complaint is the most corrosive pattern in the corpus",
+      "decisive": 1.0
+    },
+    {
+      "id": "C11",
+      "source": "trustpilot",
+      "role": "customer",
+      "city": null,
+      "category": "appliance_repair",
+      "stage": "post_service",
+      "polarity": "C",
+      "quote": "checked the gas level in front of me and confirmed 89%… within 10–15 days… dropped to 10%… asked to book another service… charged me ₹5,728 for gas refilling.",
+      "drivers": [
+        "extra_charge_fear",
+        "trust_in_professional",
+        "outcome_vs_promise"
+      ],
+      "channels_outside_app": [],
+      "note": "Diagnosis as a sales funnel — the mechanism customers fear most",
+      "decisive": 1.0
+    },
+    {
+      "id": "C12",
+      "source": "trustpilot",
+      "role": "customer",
+      "city": null,
+      "category": "water_purifier",
+      "stage": "in_service",
+      "polarity": "C",
+      "quote": "high output TDS, questionable app readings, and resistance in service escalation",
+      "drivers": [
+        "evidence_of_quality",
+        "recovery_after_failure"
+      ],
+      "channels_outside_app": [],
+      "note": "The app's own measurement is disbelieved — a data-trust failure",
+      "decisive": 0.8
+    },
+    {
+      "id": "C13",
+      "source": "trustpilot",
+      "role": "customer",
+      "city": null,
+      "category": "general",
+      "stage": "pre_booking",
+      "polarity": "C",
+      "quote": "Urban Company is just a trap to customers… non qualified, unskilled & low grade workers giving substandard services and extracting higher amount.",
+      "drivers": [
+        "trust_in_professional",
+        "extra_charge_fear",
+        "price_vs_local"
+      ],
+      "channels_outside_app": [],
+      "note": "Pre-booking belief, not a specific job — this is what a prospect reads",
+      "decisive": 0.7
+    },
+    {
+      "id": "C14",
+      "source": "trustpilot",
+      "role": "customer",
+      "city": "Australia (intl)",
+      "category": "salon_at_home",
+      "stage": "in_service",
+      "polarity": "C",
+      "quote": "I booked one lady that was ok previously so they changed it again without letting me know",
+      "drivers": [
+        "provider_continuity"
+      ],
+      "channels_outside_app": [],
+      "note": "The platform broke the continuity the customer had already built — strongest churn mechanism found",
+      "decisive": 1.0
+    },
+    {
+      "id": "C15",
+      "source": "trustpilot",
+      "role": "customer",
+      "city": "Australia (intl)",
+      "category": "general",
+      "stage": "resolution",
+      "polarity": "C",
+      "quote": "polite apologies but no real solutions. They keep promising to 'escalate the issue'… There's no accountability, no quality check, and no consistency.",
+      "drivers": [
+        "recovery_after_failure",
+        "evidence_of_quality"
+      ],
+      "channels_outside_app": [],
+      "note": "'No consistency' = provider_continuity again",
+      "decisive": 0.8
+    },
+    {
+      "id": "C16",
+      "source": "trustpilot",
+      "role": "customer",
+      "city": "Australia (intl)",
+      "category": "general",
+      "stage": "post_service",
+      "polarity": "C",
+      "quote": "they charge money and send a technician to charge different amount of money. And they keep lying to you about what service they did.",
+      "drivers": [
+        "extra_charge_fear",
+        "price_vs_local"
+      ],
+      "channels_outside_app": [],
+      "note": "App price vs door price gap",
+      "decisive": 0.8
+    },
+    {
+      "id": "C17",
+      "source": "reddit",
+      "role": "customer",
+      "city": "Dubai (intl)",
+      "category": "appliance_repair",
+      "stage": "churn_decision",
+      "polarity": "C",
+      "quote": "It was as good as buying a new tv… Never again.",
+      "drivers": [
+        "outcome_vs_promise"
+      ],
+      "channels_outside_app": [
+        "bought new product instead of repairing"
+      ],
+      "note": "r/dubai — repair failure converts to a product purchase, not to a competitor",
+      "decisive": 1.0
+    },
+    {
+      "id": "C18",
+      "source": "reddit",
+      "role": "customer",
+      "city": "Gurgaon",
+      "category": "home_help",
+      "stage": "pre_booking",
+      "polarity": "C",
+      "quote": "Has anyone hired the househelp from UrbanCompany/Pronto/Snabbit?",
+      "drivers": [
+        "who_comes_to_my_home",
+        "what_do_i_do_next"
+      ],
+      "channels_outside_app": [
+        "Pronto",
+        "Snabbit"
+      ],
+      "note": "The household-help decision is already a three-brand comparison, driven by availability",
+      "decisive": 0.7
+    },
+    {
+      "id": "A01",
+      "source": "app_store",
+      "role": "customer",
+      "city": "Bangalore",
+      "category": "home_help",
+      "stage": "return_decision",
+      "polarity": "C",
+      "decisive": 1.0,
+      "quote": "if you book same help 3-4 times next time it will show unavailable, so you are forced to get new help every time",
+      "drivers": [
+        "provider_continuity",
+        "habit_trigger"
+      ],
+      "channels_outside_app": [],
+      "note": "App Store written review, Nov 5 2026, via MWM listing. Direct statement that the platform BLOCKS continuity — the strongest possible anti-retention mechanism found."
+    },
+    {
+      "id": "A02",
+      "source": "app_store",
+      "role": "customer",
+      "city": "Bangalore",
+      "category": "home_help",
+      "stage": "pre_booking",
+      "polarity": "R",
+      "decisive": 0.9,
+      "quote": "It would be great if customers could book their preferred professional for an entire month at a fixed rate… a monthly booking option would offer more flexibility, consistency and convenience for regular customers",
+      "drivers": [
+        "provider_continuity",
+        "habit_trigger"
+      ],
+      "channels_outside_app": [],
+      "note": "App Store, Nov 7 2026. The unmet need stated as a product request by the customer himself."
+    },
+    {
+      "id": "A03",
+      "source": "app_store",
+      "role": "customer",
+      "city": null,
+      "category": "home_help",
+      "stage": "in_service",
+      "polarity": "C",
+      "decisive": 0.6,
+      "quote": "they just keep the utensils under the tap and keep it, not remove the food… you have to oversee them for each and everything and they just want to waste time and then once the time is up they run",
+      "drivers": [
+        "outcome_vs_promise",
+        "evidence_of_quality"
+      ],
+      "channels_outside_app": [],
+      "note": "App Store, Nov 5 2026; written after 20+ bookings."
+    },
+    {
+      "id": "A04",
+      "source": "app_store",
+      "role": "customer",
+      "city": null,
+      "category": "home_help",
+      "stage": "resolution",
+      "polarity": "C",
+      "decisive": 0.7,
+      "quote": "if someone didn't showup, the app will not allow to reschedule unless the ai bot checks and confirms, now if you booked for 8 am, keep waiting and then you can't cancel and reschedule",
+      "drivers": [
+        "recovery_after_failure",
+        "scheduling_reliability"
+      ],
+      "channels_outside_app": [],
+      "note": "App Store, Nov 2026. The AI-first support layer becomes the blocker at the exact moment of failure."
+    },
+    {
+      "id": "A05",
+      "source": "app_store",
+      "role": "customer",
+      "city": null,
+      "category": "general",
+      "stage": "resolution",
+      "polarity": "C",
+      "decisive": 0.6,
+      "quote": "we neither get a call nor a message notification then how are we supposed to contact the service provider? They text on the app and expect us to respond… i have wasted my entire day",
+      "drivers": [
+        "scheduling_reliability",
+        "recovery_after_failure"
+      ],
+      "channels_outside_app": [],
+      "note": "App Store, Nov 1 2026 — notification gap, not a service-quality gap."
+    },
+    {
+      "id": "A06",
+      "source": "app_store",
+      "role": "customer",
+      "city": "Gurgaon",
+      "category": "home_help",
+      "stage": "pre_booking",
+      "polarity": "C",
+      "decisive": 0.7,
+      "quote": "In Gurgaon sector 91 u guys are charging merely 60-70 rupees per hour for Insta help and sending roadside beggars without proper training… in Bangalore for 4 years not even once",
+      "drivers": [
+        "trust_in_professional",
+        "evidence_of_quality"
+      ],
+      "channels_outside_app": [],
+      "note": "App Store, Sep 22 2026 — same user, two cities, two experiences: a city-level quality inconsistency signal."
+    },
+    {
+      "id": "A07",
+      "source": "app_store",
+      "role": "customer",
+      "city": null,
+      "category": "appliance_repair",
+      "stage": "post_service",
+      "polarity": "C",
+      "decisive": 0.8,
+      "quote": "some amount has been charged towards repair charges. There is no repair as such. On enquiry, the engineer informed that now when gas is filled, repair charges for filling gas is extra. Earlier, it was not the case.",
+      "drivers": [
+        "extra_charge_fear",
+        "price_vs_local"
+      ],
+      "channels_outside_app": [],
+      "note": "App Store, Oct 9 2026 — a silent price-rule change reads as a hidden charge to a satisfied customer."
+    },
+    {
+      "id": "A08",
+      "source": "app_store",
+      "role": "customer",
+      "city": null,
+      "category": "general",
+      "stage": "return_decision",
+      "polarity": "R",
+      "decisive": 1.0,
+      "quote": "We are UC customers since many years now. The quality of work in most areas is amazing and even support is available if some problem occurs… AC servicing quality wasn't good. Rest all the services are amazing, we have used all categories multiple times.",
+      "drivers": [
+        "recovery_after_failure",
+        "outcome_vs_promise"
+      ],
+      "channels_outside_app": [],
+      "note": "App Store, Nov 13 2026 — category-level forgiveness: one weak category does not end a multi-category relationship."
+    },
+    {
+      "id": "A09",
+      "source": "app_store",
+      "role": "customer",
+      "city": null,
+      "category": "general",
+      "stage": "return_decision",
+      "polarity": "R",
+      "decisive": 1.0,
+      "quote": "I have been using Urban Company since before the time when it was then called 'Urban Clap'. It is my go-to app for all services, especially salon, spa, carpentry, pest control and now UC-help. I have NEVER been disappointed by UC over all these years.",
+      "drivers": [
+        "habit_trigger",
+        "trust_in_professional"
+      ],
+      "channels_outside_app": [],
+      "note": "App Store, Nov 15 2026 — decade-long multi-category habit."
+    },
+    {
+      "id": "A10",
+      "source": "app_store",
+      "role": "customer",
+      "city": null,
+      "category": "general",
+      "stage": "return_decision",
+      "polarity": "R",
+      "decisive": 0.9,
+      "quote": "Most of my experiences have been smooth… The only disappointing experience was with an AC technician who wasn't very professional… Apart from that one experience, I've been quite happy. It's become one of my go-to platforms.",
+      "drivers": [
+        "recovery_after_failure",
+        "habit_trigger"
+      ],
+      "channels_outside_app": [],
+      "note": "App Store, Oct 30 2026 — same forgiveness pattern as A08."
+    },
+    {
+      "id": "A11",
+      "source": "app_store",
+      "role": "customer",
+      "city": null,
+      "category": "deep_cleaning",
+      "stage": "post_service",
+      "polarity": "R",
+      "decisive": 0.8,
+      "quote": "They also conducted a thorough quality inspection via video, which demonstrated their attention to detail… As a foreigner experiencing this type of service in India for the first time, I was genuinely impressed",
+      "drivers": [
+        "evidence_of_quality",
+        "outcome_vs_promise"
+      ],
+      "channels_outside_app": [],
+      "note": "App Store, Oct 3 2026 — proof-of-quality creates trust even for a first-time (non-Indian) user."
+    },
+    {
+      "id": "A12",
+      "source": "app_store",
+      "role": "customer",
+      "city": null,
+      "category": "salon_at_home",
+      "stage": "return_decision",
+      "polarity": "R",
+      "decisive": 0.9,
+      "quote": "I had an excellent experience with her Gelle… I would definitely recommend her to my relatives, friends, and anyone looking for excellent service",
+      "drivers": [
+        "trust_in_professional",
+        "provider_continuity"
+      ],
+      "channels_outside_app": [
+        "referral to relatives and friends"
+      ],
+      "note": "App Store, Sep 21 2026 (AE) — named professional, word-of-mouth referral."
+    },
+    {
+      "id": "P01",
+      "source": "play_store",
+      "role": "customer",
+      "city": null,
+      "category": "home_help",
+      "stage": "pre_booking",
+      "polarity": "C",
+      "decisive": 0.9,
+      "quote": "I bought a 3-day package on Urban Company expecting quick service… Since purchasing the package, I haven't been able to find a single available slot.",
+      "drivers": [
+        "scheduling_reliability",
+        "outcome_vs_promise"
+      ],
+      "channels_outside_app": [],
+      "note": "Google Play customer app listing (via search index) — paid package with no supply is the worst first impression."
+    },
+    {
+      "id": "P02",
+      "source": "play_store",
+      "role": "customer",
+      "city": "Vijayawada",
+      "category": "general",
+      "stage": "resolution",
+      "polarity": "C",
+      "decisive": 0.8,
+      "quote": "They don't even have customer care number if you have any concerns only way to reach out to them is AI chatbot which will not connect you to real human",
+      "drivers": [
+        "recovery_after_failure",
+        "what_do_i_do_next"
+      ],
+      "channels_outside_app": [],
+      "note": "r/vijayawada post quoting Play Store; also matches App Store 'ineffective AI chatbots' pattern."
+    },
+    {
+      "id": "P03",
+      "source": "play_store",
+      "role": "customer",
+      "city": null,
+      "category": "general",
+      "stage": "in_service",
+      "polarity": "C",
+      "decisive": 0.6,
+      "quote": "there's no respect for the time 6 hours late .. I waste my time waiting for them",
+      "drivers": [
+        "scheduling_reliability"
+      ],
+      "channels_outside_app": [],
+      "note": "App Store listing snippet."
+    },
+    {
+      "id": "P04",
+      "source": "play_store",
+      "role": "customer",
+      "city": null,
+      "category": "general",
+      "stage": "post_service",
+      "polarity": "C",
+      "decisive": 0.6,
+      "quote": "I made at least 10 attempts to pay for a scheduled service. It always showed as payment failed… after making a cash payment I see two payments taken from my account",
+      "drivers": [
+        "extra_charge_fear",
+        "evidence_of_quality"
+      ],
+      "channels_outside_app": [],
+      "note": "App Store, Oct 15 2026 — double debit; a payments-trust failure, not a service failure."
+    },
+    {
+      "id": "Q01",
+      "source": "complaint_site",
+      "role": "customer",
+      "city": "Mumbai",
+      "category": "general",
+      "stage": "return_decision",
+      "polarity": "C",
+      "decisive": 1.0,
+      "quote": "I asked for the same professional for the second service, which was confirmed by the company. However, at the last minute, a new professional was allocated. Each time, the new professional keeps saying that the address… is beyond their jurisdiction.",
+      "drivers": [
+        "provider_continuity",
+        "scheduling_reliability"
+      ],
+      "channels_outside_app": [],
+      "note": "PissedConsumer #7641420, 26 Nov 2026 — a CONFIRMED same-professional request overridden. Matches App Store A01."
+    },
+    {
+      "id": "Q02",
+      "source": "complaint_site",
+      "role": "customer",
+      "city": "Thane/Mumbai",
+      "category": "painting",
+      "stage": "resolution",
+      "polarity": "C",
+      "decisive": 1.0,
+      "quote": "In my entire span of 5 days, I might have been assigned 50 customer service people to solve my issue, and I have repeated my issue 50 times… For 5 days, no senior has called, no resolution has taken place, no money has been reimbursed",
+      "drivers": [
+        "recovery_after_failure",
+        "trust_in_professional",
+        "what_do_i_do_next"
+      ],
+      "channels_outside_app": [],
+      "note": "PissedConsumer #7639130, 25 Nov 2026 — advance paid, painter removed for harassment, no owner of the case."
+    },
+    {
+      "id": "Q03",
+      "source": "complaint_site",
+      "role": "customer",
+      "city": "Hyderabad",
+      "category": "appliance_repair",
+      "stage": "resolution",
+      "polarity": "C",
+      "decisive": 0.8,
+      "quote": "I have been trying since yesterday; there has been no response to my ticket. I was told that my request would be completed within 24 hours… I do not have the calling option in the application",
+      "drivers": [
+        "recovery_after_failure",
+        "what_do_i_do_next"
+      ],
+      "channels_outside_app": [],
+      "note": "PissedConsumer #7642232, 26 Nov 2026."
+    },
+    {
+      "id": "Q04",
+      "source": "complaint_site",
+      "role": "customer",
+      "city": "Rohtak",
+      "category": "water_purifier",
+      "stage": "resolution",
+      "polarity": "C",
+      "decisive": 0.9,
+      "quote": "My Urban Company Native RO system has not been working properly for quite some time. I have informed the company about this multiple times, but they have paid no attention… there is no official customer care number",
+      "drivers": [
+        "recovery_after_failure",
+        "outcome_vs_promise"
+      ],
+      "channels_outside_app": [],
+      "note": "PissedConsumer #7645077, 27 Nov 2026 — Tier 2 city; Native ownership makes the failure permanent, not one-off."
+    },
+    {
+      "id": "Q05",
+      "source": "complaint_site",
+      "role": "customer",
+      "city": "Delhi",
+      "category": "painting",
+      "stage": "post_service",
+      "polarity": "C",
+      "decisive": 0.8,
+      "quote": "क्लीनिंग पर्सन ने कहा कि इसे कंपनी में ले जाया जाएगा, repair के लिए… पर contact करने के बाद भी अभी तक नहीं ले गए",
+      "drivers": [
+        "recovery_after_failure",
+        "evidence_of_quality"
+      ],
+      "channels_outside_app": [],
+      "note": "PissedConsumer #7641479, 26 Nov 2026 (Hindi) — promise made in person, never kept; Hindi-language voice is a Tier-2 reality."
+    },
+    {
+      "id": "Q06",
+      "source": "complaint_site",
+      "role": "customer",
+      "city": "Chennai",
+      "category": "appliance_repair",
+      "stage": "resolution",
+      "polarity": "C",
+      "decisive": 0.9,
+      "quote": "the hot water flows within the time… But subsequently the existing condition prevails… he replied that I will come but till time he has not turned up. Further he has not returned the defective coil to us.",
+      "drivers": [
+        "recovery_after_failure",
+        "outcome_vs_promise"
+      ],
+      "channels_outside_app": [],
+      "note": "PissedConsumer #7637142, 24 Nov 2026 — a repeat visit promised personally by the technician, then dropped."
+    },
+    {
+      "id": "Q07",
+      "source": "complaint_site",
+      "role": "customer",
+      "city": "Hyderabad",
+      "category": "general",
+      "stage": "pre_booking",
+      "polarity": "C",
+      "decisive": 0.5,
+      "quote": "Electrician came I was little busy that's I am not able pick the call, and tell to come another guy",
+      "drivers": [
+        "scheduling_reliability",
+        "who_comes_to_my_home"
+      ],
+      "channels_outside_app": [],
+      "note": "PissedConsumer #7645421, 28 Nov 2026 — customer also cancels; cancellations are two-sided."
+    },
+    {
+      "id": "T01",
+      "source": "trustpilot",
+      "role": "customer",
+      "city": null,
+      "category": "water_purifier",
+      "stage": "post_service",
+      "polarity": "C",
+      "decisive": 0.8,
+      "quote": "More than 15 days have passed, and we are still throwing away water. The taste of the so-called purified water is also very salty. We have complained multiple times, but nobody seems to care.",
+      "drivers": [
+        "outcome_vs_promise",
+        "recovery_after_failure"
+      ],
+      "channels_outside_app": [],
+      "note": "Trustpilot www.urbancompany.com — Native/RO failure with no closure."
+    },
+    {
+      "id": "T02",
+      "source": "trustpilot",
+      "role": "customer",
+      "city": null,
+      "category": "general",
+      "stage": "resolution",
+      "polarity": "C",
+      "decisive": 0.7,
+      "quote": "On scheduled time he came with leaked pump… For next round… No one came and no phone for cancellation and delay. He scheduled visit on 23 October morning. Again failed to visit. No phone no information.",
+      "drivers": [
+        "scheduling_reliability",
+        "recovery_after_failure"
+      ],
+      "channels_outside_app": [],
+      "note": "Trustpilot — three consecutive failed visits with no notification."
+    },
+    {
+      "id": "T03",
+      "source": "trustpilot",
+      "role": "customer",
+      "city": null,
+      "category": "general",
+      "stage": "post_service",
+      "polarity": "C",
+      "decisive": 0.7,
+      "quote": "I have lost trust in their service quality, professionalism, and after-sales support. If you're looking for reliable service, I would advise you to think twice before booking with them.",
+      "drivers": [
+        "trust_in_professional",
+        "evidence_of_quality"
+      ],
+      "channels_outside_app": [],
+      "note": "Trustpilot — pre-booking advice to others, i.e. the review is written for prospects."
+    },
+    {
+      "id": "T04",
+      "source": "trustpilot",
+      "role": "customer",
+      "city": null,
+      "category": "deep_cleaning",
+      "stage": "post_service",
+      "polarity": "C",
+      "decisive": 0.8,
+      "quote": "Extremely disappointed with UrbanClap (Urban Company) and their new 'Insta Help' service",
+      "drivers": [
+        "outcome_vs_promise"
+      ],
+      "channels_outside_app": [],
+      "note": "Trustpilot urbanclap.com — the new category is already generating its own complaint stream."
+    },
+    {
+      "id": "S01",
+      "source": "reddit",
+      "role": "customer",
+      "city": "Hyderabad",
+      "category": "appliance_repair",
+      "stage": "churn_decision",
+      "polarity": "C",
+      "decisive": 1.0,
+      "quote": "Its supposed to trustworthy and a hussle free process for the end user. Instead, they try to milk as much as they can. I got scammed two times initially, and now only depend on our office technician even if its delayed a bit.",
+      "drivers": [
+        "extra_charge_fear",
+        "trust_in_professional",
+        "who_comes_to_my_home"
+      ],
+      "channels_outside_app": [
+        "office technician"
+      ],
+      "note": "r/hyderabad 'Urban company AC servicd' — churn to an EMPLOYER-provided technician; a channel the app cannot compete with on price."
+    },
+    {
+      "id": "S02",
+      "source": "reddit",
+      "role": "customer",
+      "city": null,
+      "category": "water_purifier",
+      "stage": "post_service",
+      "polarity": "C",
+      "decisive": 0.8,
+      "quote": "I explicitly told the company beforehand that my setup would require an extra pump… so they could come prepared. The installation technician arrived [unprepared]",
+      "drivers": [
+        "outcome_vs_promise",
+        "recovery_after_failure"
+      ],
+      "channels_outside_app": [],
+      "note": "r/urbancompany — pre-booking information given by the customer is not carried to the professional."
+    },
+    {
+      "id": "S03",
+      "source": "reddit",
+      "role": "customer",
+      "city": "Dubai (intl)",
+      "category": "deep_cleaning",
+      "stage": "post_service",
+      "polarity": "C",
+      "decisive": 0.8,
+      "quote": "the assigned professional caused damage to my property (washbasin)… The damage was not disclosed or reported by the professional, and I noticed it only after they left.",
+      "drivers": [
+        "outcome_vs_promise",
+        "trust_in_professional"
+      ],
+      "channels_outside_app": [],
+      "note": "r/dubai — undisclosed damage; the post-service trust test."
+    },
+    {
+      "id": "S04",
+      "source": "reddit",
+      "role": "customer",
+      "city": null,
+      "category": "appliance_repair",
+      "stage": "post_service",
+      "polarity": "C",
+      "decisive": 0.8,
+      "quote": "WORST I booked a professional (with 4.95 rati[ng])",
+      "drivers": [
+        "evidence_of_quality",
+        "trust_in_professional"
+      ],
+      "channels_outside_app": [],
+      "note": "Kaggle public dataset of UC customer-service reviews — a 4.95-rated professional delivered the worst outcome; ratings do not predict."
+    },
+    {
+      "id": "S05",
+      "source": "reddit",
+      "role": "customer",
+      "city": "Bangalore",
+      "category": "general",
+      "stage": "pre_booking",
+      "polarity": "C",
+      "decisive": 0.5,
+      "quote": "Its good but urban clap takes like 66% cut from the amount you pay.",
+      "drivers": [
+        "price_vs_local",
+        "trust_in_professional"
+      ],
+      "channels_outside_app": [
+        "local service provider (commission gap)"
+      ],
+      "note": "r/bangalore — the commission is visible to customers and used as a reason to prefer the local provider."
+    }
+  ]
+}

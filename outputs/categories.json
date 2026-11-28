@@ -1,0 +1,58 @@
+[
+  {
+    "category": "general",
+    "records": 18,
+    "return_weight": 3.35,
+    "churn_weight": 3.68,
+    "return_share": 0.476,
+    "risk": 0.7
+  },
+  {
+    "category": "salon_at_home",
+    "records": 10,
+    "return_weight": 5.03,
+    "churn_weight": 1.46,
+    "return_share": 0.776,
+    "risk": 0.7
+  },
+  {
+    "category": "appliance_repair",
+    "records": 10,
+    "return_weight": 0.0,
+    "churn_weight": 4.61,
+    "return_share": 0.0,
+    "risk": 1.0
+  },
+  {
+    "category": "deep_cleaning",
+    "records": 7,
+    "return_weight": 1.99,
+    "churn_weight": 1.09,
+    "return_share": 0.647,
+    "risk": 0.8
+  },
+  {
+    "category": "home_help",
+    "records": 7,
+    "return_weight": 0.22,
+    "churn_weight": 1.97,
+    "return_share": 0.099,
+    "risk": 0.6
+  },
+  {
+    "category": "water_purifier",
+    "records": 5,
+    "return_weight": 0.0,
+    "churn_weight": 1.77,
+    "return_share": 0.0,
+    "risk": 0.9
+  },
+  {
+    "category": "painting",
+    "records": 3,
+    "return_weight": 0.0,
+    "churn_weight": 1.04,
+    "return_share": 0.0,
+    "risk": 0.95
+  }
+]

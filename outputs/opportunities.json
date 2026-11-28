@@ -1,0 +1,321 @@
+[
+  {
+    "opportunity": "scheduling_reliability",
+    "metric": "cancellations",
+    "metric_link": 0.8,
+    "evidence": 1.0,
+    "evidence_weight": 3.7,
+    "records": 10,
+    "cities": 3,
+    "categories": 4,
+    "score_lower": 0.992,
+    "score_upper": 0.992,
+    "quotes": [
+      {
+        "id": "C01",
+        "city": null,
+        "text": "booked this AC repair 4 days in advance… ended up feeling like I was being held hostage by Urban Company"
+      },
+      {
+        "id": "C02",
+        "city": "Gurgaon",
+        "text": "booked a second revisit for yesterday, 3:30 PM, and despite waiting for 2 hours and getting assigned yet another technician, had no one show up till 5:30 PM"
+      },
+      {
+        "id": "C10",
+        "city": null,
+        "text": "Within two days my water purifier become complaint after service… no service person came still now after complaint raised"
+      }
+    ]
+  },
+  {
+    "opportunity": "extra_charge_fear",
+    "metric": "repeat & frequency",
+    "metric_link": 0.8,
+    "evidence": 0.999,
+    "evidence_weight": 2.3,
+    "records": 7,
+    "cities": 3,
+    "categories": 3,
+    "score_lower": 0.991,
+    "score_upper": 0.991,
+    "quotes": [
+      {
+        "id": "C06",
+        "city": "Delhi",
+        "text": "Beautician was trying to upsell the whole… (time)"
+      },
+      {
+        "id": "C11",
+        "city": null,
+        "text": "checked the gas level in front of me and confirmed 89%… within 10–15 days… dropped to 10%… asked to book another service… charged me ₹5,728 for gas refilling."
+      },
+      {
+        "id": "C13",
+        "city": null,
+        "text": "Urban Company is just a trap to customers… non qualified, unskilled & low grade workers giving substandard services and extracting higher amount."
+      }
+    ]
+  },
+  {
+    "opportunity": "recovery_after_failure",
+    "metric": "repeat & frequency",
+    "metric_link": 0.85,
+    "evidence": 1.0,
+    "evidence_weight": 8.81,
+    "records": 20,
+    "cities": 10,
+    "categories": 5,
+    "score_lower": 0.912,
+    "score_upper": 0.991,
+    "quotes": [
+      {
+        "id": "R08",
+        "city": "Bangalore",
+        "text": "I have booked endless services via UC, and except for one bathroom cleaning guy, who was on Whatsapp and calls the entire time, and did a pathetic job, everyone else was great"
+      },
+      {
+        "id": "C01",
+        "city": null,
+        "text": "booked this AC repair 4 days in advance… ended up feeling like I was being held hostage by Urban Company"
+      },
+      {
+        "id": "C02",
+        "city": "Gurgaon",
+        "text": "booked a second revisit for yesterday, 3:30 PM, and despite waiting for 2 hours and getting assigned yet another technician, had no one show up till 5:30 PM"
+      }
+    ]
+  },
+  {
+    "opportunity": "outcome_vs_promise",
+    "metric": "repeat & frequency",
+    "metric_link": 0.85,
+    "evidence": 1.0,
+    "evidence_weight": 8.4,
+    "records": 19,
+    "cities": 7,
+    "categories": 7,
+    "score_lower": 0.879,
+    "score_upper": 0.958,
+    "quotes": [
+      {
+        "id": "R03",
+        "city": "Bangalore",
+        "text": "Both times I've moved houses in the past few years, I booked this service. I also use it bi-annually for a general deep clean. Always received extremely professional and skilled workers."
+      },
+      {
+        "id": "R04",
+        "city": "Bangalore",
+        "text": "Tried their service multiple times. It was always a good experience. Planning to book again next week."
+      },
+      {
+        "id": "C01",
+        "city": null,
+        "text": "booked this AC repair 4 days in advance… ended up feeling like I was being held hostage by Urban Company"
+      }
+    ]
+  },
+  {
+    "opportunity": "what_do_i_do_next",
+    "metric": "repeat & frequency",
+    "metric_link": 0.75,
+    "evidence": 0.993,
+    "evidence_weight": 1.63,
+    "records": 5,
+    "cities": 5,
+    "categories": 4,
+    "score_lower": 0.873,
+    "score_upper": 0.924,
+    "quotes": [
+      {
+        "id": "R09",
+        "city": "Bangalore",
+        "text": "If your job is still pending… talk to your flat care taker… they can help you with some local helpers and you may tip him or her. I do that sometimes."
+      },
+      {
+        "id": "C18",
+        "city": "Gurgaon",
+        "text": "Has anyone hired the househelp from UrbanCompany/Pronto/Snabbit?"
+      },
+      {
+        "id": "P02",
+        "city": "Vijayawada",
+        "text": "They don't even have customer care number if you have any concerns only way to reach out to them is AI chatbot which will not connect you to real human"
+      }
+    ]
+  },
+  {
+    "opportunity": "trust_in_professional",
+    "metric": "repeat & frequency",
+    "metric_link": 0.9,
+    "evidence": 1.0,
+    "evidence_weight": 9.15,
+    "records": 20,
+    "cities": 6,
+    "categories": 6,
+    "score_lower": 0.802,
+    "score_upper": 0.886,
+    "quotes": [
+      {
+        "id": "R01",
+        "city": "Bangalore",
+        "text": "I've used it frequently for hair cut/shave. I find them quite professional and timely."
+      },
+      {
+        "id": "R02",
+        "city": "Bangalore",
+        "text": "I am a regular user of UC hair cut and massage services, no complaints about etiquette or behaviour"
+      },
+      {
+        "id": "R03",
+        "city": "Bangalore",
+        "text": "Both times I've moved houses in the past few years, I booked this service. I also use it bi-annually for a general deep clean. Always received extremely professional and skilled workers."
+      }
+    ]
+  },
+  {
+    "opportunity": "provider_continuity",
+    "metric": "repeat & frequency",
+    "metric_link": 0.95,
+    "evidence": 1.0,
+    "evidence_weight": 7.46,
+    "records": 11,
+    "cities": 5,
+    "categories": 4,
+    "score_lower": 0.782,
+    "score_upper": 0.871,
+    "quotes": [
+      {
+        "id": "R01",
+        "city": "Bangalore",
+        "text": "I've used it frequently for hair cut/shave. I find them quite professional and timely."
+      },
+      {
+        "id": "R02",
+        "city": "Bangalore",
+        "text": "I am a regular user of UC hair cut and massage services, no complaints about etiquette or behaviour"
+      },
+      {
+        "id": "R05",
+        "city": "Bangalore",
+        "text": "Hair styling was good, have taken this service a couple of times. Never been disappointed."
+      }
+    ]
+  },
+  {
+    "opportunity": "price_vs_local",
+    "metric": "NTV per user",
+    "metric_link": 0.8,
+    "evidence": 0.998,
+    "evidence_weight": 1.89,
+    "records": 6,
+    "cities": 3,
+    "categories": 3,
+    "score_lower": 0.767,
+    "score_upper": 0.842,
+    "quotes": [
+      {
+        "id": "R06",
+        "city": null,
+        "text": "I even get my hair cut from urban clap every 3 months along with a hair spa and it's always an amazing experience."
+      },
+      {
+        "id": "C04",
+        "city": "Hyderabad",
+        "text": "I did not feel the kind of assurance/comfort expected from Urban Company… we pay GST extra compared to what we pay to the local serviceman"
+      },
+      {
+        "id": "C13",
+        "city": null,
+        "text": "Urban Company is just a trap to customers… non qualified, unskilled & low grade workers giving substandard services and extracting higher amount."
+      }
+    ]
+  },
+  {
+    "opportunity": "who_comes_to_my_home",
+    "metric": "repeat & frequency",
+    "metric_link": 0.7,
+    "evidence": 0.993,
+    "evidence_weight": 1.54,
+    "records": 5,
+    "cities": 3,
+    "categories": 4,
+    "score_lower": 0.748,
+    "score_upper": 0.813,
+    "quotes": [
+      {
+        "id": "R09",
+        "city": "Bangalore",
+        "text": "If your job is still pending… talk to your flat care taker… they can help you with some local helpers and you may tip him or her. I do that sometimes."
+      },
+      {
+        "id": "R10",
+        "city": null,
+        "text": "My local barber. He doesn't know any language other than Hindi. I trust him a lot. Always gives best results."
+      },
+      {
+        "id": "C18",
+        "city": "Gurgaon",
+        "text": "Has anyone hired the househelp from UrbanCompany/Pronto/Snabbit?"
+      }
+    ]
+  },
+  {
+    "opportunity": "evidence_of_quality",
+    "metric": "NTV per user",
+    "metric_link": 0.6,
+    "evidence": 1.0,
+    "evidence_weight": 3.13,
+    "records": 12,
+    "cities": 4,
+    "categories": 6,
+    "score_lower": 0.71,
+    "score_upper": 0.744,
+    "quotes": [
+      {
+        "id": "C05",
+        "city": "Vijayawada",
+        "text": "the machinery that they show in the app is not seen while performing the cleaning. I asked the person who replied vaguely."
+      },
+      {
+        "id": "C07",
+        "city": null,
+        "text": "It's mostly fake ratings. Their service is nothing but pathetic and non reliable… the UC itself is doing nothing but making commission for being mediator."
+      },
+      {
+        "id": "C09",
+        "city": null,
+        "text": "applied incorrect chemical on all faucets and chrome plates that damaged the polish of my Geberit and Grohe branded bathroom fittings. Never book a bathroom cleaning service from them."
+      }
+    ]
+  },
+  {
+    "opportunity": "habit_trigger",
+    "metric": "frequency",
+    "metric_link": 0.7,
+    "evidence": 0.999,
+    "evidence_weight": 5.09,
+    "records": 7,
+    "cities": 1,
+    "categories": 4,
+    "score_lower": 0.453,
+    "score_upper": 0.512,
+    "quotes": [
+      {
+        "id": "R03",
+        "city": "Bangalore",
+        "text": "Both times I've moved houses in the past few years, I booked this service. I also use it bi-annually for a general deep clean. Always received extremely professional and skilled workers."
+      },
+      {
+        "id": "R04",
+        "city": "Bangalore",
+        "text": "Tried their service multiple times. It was always a good experience. Planning to book again next week."
+      },
+      {
+        "id": "R06",
+        "city": null,
+        "text": "I even get my hair cut from urban clap every 3 months along with a hair spa and it's always an amazing experience."
+      }
+    ]
+  }
+]
