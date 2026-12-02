@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urban Company · Discovery Engine</title>
+<style>
+:root{--ink:#141110;--muted:#6b655d;--line:#e6e0d6;--paper:#faf8f4;--card:#fff;
+--uc:#5c2d91;--uc2:#8b5cf6;--ret:#1f7a4d;--churn:#b3261e;--amber:#8a5200;--sky:#0d5c7a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+display:flex;flex-direction:column}
+header{background:linear-gradient(135deg,#2a1240,#5c2d91 58%,#7c3aed);color:#fff;padding:13px 0;flex:none}
+.hw{max-width:900px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:11px}
+.logo{width:32px;height:32px;border-radius:9px;background:#fff;color:var(--uc);font-weight:800;font-size:13px;
+display:flex;align-items:center;justify-content:center;letter-spacing:-.03em;flex:none}
+.ht{font-weight:640;font-size:16.5px;letter-spacing:-.01em}
+.hs{font-size:11.5px;opacity:.85;margin-top:-2px}
+.hbtns{margin-left:auto;display:flex;gap:7px}
+.hb{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:8px;
+padding:6px 11px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.hb:hover{background:rgba(255,255,255,.24)}
+main{flex:1;overflow-y:auto;scroll-behavior:smooth}
+.mw{max-width:900px;margin:0 auto;padding:20px 16px 130px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;
+cursor:pointer;color:#3a352f;font-family:inherit;text-align:left;line-height:1.35}
+.chip:hover{border-color:var(--uc2);color:var(--uc);background:#faf7ff}
+.chip b{color:var(--uc);margin-right:5px}
+.msg{margin:0 0 16px;display:flex;flex-direction:column}
+.msg.me{align-items:flex-end}
+.bub{max-width:88%;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.me .bub{background:var(--uc);color:#fff;border-color:var(--uc)}
+.bub p{margin:0 0 8px}.bub p:last-child{margin:0}
+.card{max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+.card h3{margin:0 0 3px;font-size:15.5px;letter-spacing:-.01em}
+.kicker{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--uc2);font-weight:700;margin-bottom:5px}
+.sect{margin:14px 0 0}
+.sect .lbl{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:4px}
+.hl{background:#f3ecff;color:#3b1a63;border-radius:4px;padding:0 3px;font-weight:600}
+blockquote{margin:7px 0;padding-left:11px;border-left:3px solid #d8c9ef;font-style:italic;font-size:13.5px;color:#2b2723}
+blockquote .src{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:2px}
+.tag{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);
+color:var(--muted);background:#faf8f4;margin:0 4px 4px 0}
+.tag.ret{color:var(--ret);border-color:#bfe3cf;background:#f1faf5}
+.tag.churn{color:var(--churn);border-color:#f3cdc9;background:#fdf3f2}
+.tag.amber{color:var(--amber);border-color:#f0dcb4;background:#fdf8ec}
+.tag.sky{color:var(--sky);border-color:#bfe0ec;background:#f1f9fc}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0 0}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;background:#f4efe7;border:1px solid var(--line);
+border-radius:8px;padding:9px 11px;color:#3a352f;overflow-x:auto;white-space:pre;margin:8px 0 0}
+.composer{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(250,248,244,0),var(--paper) 26%);
+padding:16px 0 12px;flex:none}
+.cw{max-width:900px;margin:0 auto;padding:0 16px;display:flex;gap:8px;align-items:flex-end}
+#input{flex:1;min-height:46px;max-height:130px;resize:none;border:1px solid #d9d2c6;border-radius:12px;padding:12px 13px;
+font:inherit;background:#fff;outline:none}
+#input:focus{border-color:var(--uc2);box-shadow:0 0 0 3px rgba(139,92,246,.13)}
+#send{background:var(--uc);color:#fff;border:0;border-radius:12px;padding:0 18px;height:46px;font:inherit;font-weight:620;
+cursor:pointer}
+#send:disabled{opacity:.5}
+.foot{max-width:900px;margin:6px auto 0;padding:0 16px;font-size:11px;color:var(--muted)}
+.typing{display:flex;gap:4px;padding:10px 14px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#c3b8d9;animation:b 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.16s}.typing i:nth-child(3){animation-delay:.32s}
+@keyframes b{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.hidden{display:none}
+@media(max-width:560px){.bub{max-width:100%}.card{padding:13px 12px}}
+</style></head>
+<body>
+<header><div class="hw">
+  <div class="logo">UC</div>
+  <div><div class="ht">Discovery Engine</div><div class="hs">Urban Company · public evidence · ask anything</div></div>
+  <div class="hbtns">
+    <button class="hb" id="btnBase">Evidence base</button>
+    <button class="hb" id="btnReset">New chat</button>
+  </div>
+</div></header>
+
+<main id="main"><div class="mw" id="thread"></div></main>
+
+<div class="composer">
+  <div class="cw">
+    <textarea id="input" rows="1" placeholder="Ask a question — a service, a decision, a competitor, or one of the 8 discovery questions…"></textarea>
+    <button id="send">Ask</button>
+  </div>
+  <div class="foot">Answers are built from a coded public corpus, not from Urban Company data · Enter to send · Shift+Enter for a new line</div>
+</div>
+
+<script>
+const D = {"n_records": 106, "n_cust": 101, "churn": 83, "ret": 18, "src_mix": {"reddit": 33, "complaint_site": 31, "app_store": 14, "trustpilot": 13, "play_store": 6, "mouthshut": 3, "news_public_post": 1}, "drivers": [{"d": "recovery_after_failure", "label": "Recovery after a failure", "r": 4, "c": 36, "share": 0.153, "w": 17.07, "cities": 15, "cats": 7}, {"d": "trust_in_professional", "label": "Trust in the professional", "r": 9, "c": 23, "share": 0.409, "w": 14.71, "cities": 9, "cats": 9}, {"d": "outcome_vs_promise", "label": "Outcome versus promise", "r": 5, "c": 26, "share": 0.267, "w": 12.81, "cities": 11, "cats": 8}, {"d": "provider_continuity", "label": "Same professional again", "r": 8, "c": 7, "share": 0.555, "w": 9.46, "cities": 6, "cats": 5}, {"d": "scheduling_reliability", "label": "Scheduling reliability", "r": 0, "c": 22, "share": 0.0, "w": 9.13, "cities": 7, "cats": 7}, {"d": "habit_trigger", "label": "A habit trigger", "r": 6, "c": 5, "share": 0.528, "w": 8.11, "cities": 4, "cats": 4}, {"d": "what_do_i_do_next", "label": "What do I do next", "r": 1, "c": 21, "share": 0.022, "w": 7.99, "cities": 11, "cats": 8}, {"d": "evidence_of_quality", "label": "Proof of quality", "r": 1, "c": 21, "share": 0.048, "w": 5.97, "cities": 7, "cats": 8}, {"d": "extra_charge_fear", "label": "Price moving at the door", "r": 0, "c": 16, "share": 0.0, "w": 5.95, "cities": 7, "cats": 8}, {"d": "price_vs_local", "label": "Price versus the local provider", "r": 1, "c": 12, "share": 0.162, "w": 5.26, "cities": 5, "cats": 7}, {"d": "who_comes_to_my_home", "label": "Who comes into my home", "r": 2, "c": 9, "share": 0.098, "w": 4.18, "cities": 6, "cats": 6}, {"d": "assortment_depth", "label": "assortment_depth", "r": 0, "c": 4, "share": 0.0, "w": 2.14, "cities": 4, "cats": 2}], "opps": [{"o": "scheduling_reliability", "label": "Scheduling reliability", "metric": "cancellations", "n": 22, "lo": 0.99, "hi": 0.99}, {"o": "extra_charge_fear", "label": "Price moving at the door", "metric": "repeat & frequency", "n": 16, "lo": 0.99, "hi": 0.99}, {"o": "recovery_after_failure", "label": "Recovery after a failure", "metric": "repeat & frequency", "n": 40, "lo": 0.97, "hi": 1.0}, {"o": "what_do_i_do_next", "label": "What do I do next", "metric": "repeat & frequency", "n": 22, "lo": 0.92, "hi": 0.93}, {"o": "outcome_vs_promise", "label": "Outcome versus promise", "metric": "repeat & frequency", "n": 31, "lo": 0.91, "hi": 0.99}, {"o": "price_vs_local", "label": "Price versus the local provider", "metric": "NTV per user", "n": 13, "lo": 0.91, "hi": 0.99}, {"o": "trust_in_professional", "label": "Trust in the professional", "metric": "repeat & frequency", "n": 32, "lo": 0.89, "hi": 0.97}, {"o": "provider_continuity", "label": "Same professional again", "metric": "repeat & frequency", "n": 15, "lo": 0.85, "hi": 0.94}, {"o": "who_comes_to_my_home", "label": "Who comes into my home", "metric": "repeat & frequency", "n": 11, "lo": 0.82, "hi": 0.87}, {"o": "assortment_depth", "label": "assortment_depth", "metric": "NTV per user", "n": 4, "lo": 0.75, "hi": 0.75}, {"o": "evidence_of_quality", "label": "Proof of quality", "metric": "NTV per user", "n": 22, "lo": 0.73, "hi": 0.74}, {"o": "habit_trigger", "label": "A habit trigger", "metric": "frequency", "n": 11, "lo": 0.64, "hi": 0.7}], "cats": [{"c": "general", "n": 26, "share": 0.316, "risk": 0.7}, {"c": "appliance repair", "n": 17, "share": 0.08, "risk": 1.0}, {"c": "home help", "n": 15, "share": 0.031, "risk": 0.6}, {"c": "salon at home", "n": 12, "share": 0.709, "risk": 0.7}, {"c": "deep cleaning", "n": 11, "share": 0.453, "risk": 0.8}, {"c": "water purifier", "n": 11, "share": 0, "risk": 0.9}, {"c": "painting", "n": 6, "share": 0.109, "risk": 0.95}, {"c": "plumbing", "n": 2, "share": 0, "risk": 0.7}, {"c": "plumbing electrical", "n": 1, "share": 0, "risk": 0.75}], "gt": [{"metric": "Consolidated cohort NTV retention, Sep'25 cohort, Y1 (% of Y0)", "value": 88.7, "source": "UC shareholder letter Q2 FY27, p.5"}, {"metric": "Consolidated cohort NTV retention, Sep'23 cohort, Y1 (% of Y0)", "value": 75.2, "source": "UC shareholder letter Q2 FY27, p.5"}, {"metric": "India Core NTV per annual transacting user, YoY", "value": "+3.2%", "source": "UC shareholder letter Q2 FY27, p.7 (Q4 answer)"}, {"metric": "InstaHelp net order value, Q1→Q2 FY27", "value": "₹138 → ₹114", "source": "UC shareholder letter Q2 FY27, p.10"}], "quotes": [{"id": "R01", "src": "reddit", "city": "Bangalore", "q": "I've used it frequently for hair cut/shave. I find them quite professional and timely."}, {"id": "R02", "src": "reddit", "city": "Bangalore", "q": "I am a regular user of UC hair cut and massage services, no complaints about etiquette or behaviour"}, {"id": "R03", "src": "reddit", "city": "Bangalore", "q": "Both times I've moved houses in the past few years, I booked this service. I also use it bi-annually for a general deep clean. Always received extremely professional and skilled workers."}, {"id": "R04", "src": "reddit", "city": "Bangalore", "q": "Tried their service multiple times. It was always a good experience. Planning to book again next week."}, {"id": "R06", "src": "reddit", "city": "", "q": "I even get my hair cut from urban clap every 3 months along with a hair spa and it's always an amazing experience."}, {"id": "R07", "src": "reddit", "city": "Thane/Mumbai", "q": "I hv not gone to the salon in 3 years! Yes there were few times where really bad barbers came. But then when I found the right guy, that was it"}, {"id": "R08", "src": "reddit", "city": "Bangalore", "q": "I have booked endless services via UC, and except for one bathroom cleaning guy, who was on Whatsapp and calls the entire time, and did a pathetic job, everyone else was great"}, {"id": "R10", "src": "reddit", "city": "", "q": "My local barber. He doesn't know any language other than Hindi. I trust him a lot. Always gives best results."}, {"id": "C01", "src": "reddit", "city": "", "q": "booked this AC repair 4 days in advance… ended up feeling like I was being held hostage by Urban Company"}, {"id": "C02", "src": "reddit", "city": "Gurgaon", "q": "booked a second revisit for yesterday, 3:30 PM, and despite waiting for 2 hours and getting assigned yet another technician, had no one show up till 5:30 PM"}, {"id": "C08", "src": "reddit", "city": "Pune", "q": "Total waste of money. I got it done once in Thane, never again."}, {"id": "C09", "src": "trustpilot", "city": "", "q": "applied incorrect chemical on all faucets and chrome plates that damaged the polish of my Geberit and Grohe branded bathroom fittings. Never book a bathroom cleaning service from them."}, {"id": "C10", "src": "trustpilot", "city": "", "q": "Within two days my water purifier become complaint after service… no service person came still now after complaint raised"}, {"id": "C11", "src": "trustpilot", "city": "", "q": "checked the gas level in front of me and confirmed 89%… within 10–15 days… dropped to 10%… asked to book another service… charged me ₹5,728 for gas refilling."}], "labels": {"trust_in_professional": "Trust in the professional", "recovery_after_failure": "Recovery after a failure", "outcome_vs_promise": "Outcome versus promise", "provider_continuity": "Same professional again", "habit_trigger": "A habit trigger", "scheduling_reliability": "Scheduling reliability", "evidence_of_quality": "Proof of quality", "extra_charge_fear": "Price moving at the door", "price_vs_local": "Price versus the local provider", "what_do_i_do_next": "What do I do next", "who_comes_to_my_home": "Who comes into my home"}, "answers": {"1": "Once a booking is complete, customers hold Urban Company to three expectations, and the corpus is unusually consistent about them. <span class=\"hl\">The job must match the picture the app sold<\/span> — a deep clean where the advertised machinery never appears, or a scheduled visit that simply does not happen twice running. <span class=\"hl\">The price at the door must equal the price on the screen<\/span>: a gas reading that \"dropped from 89% to 10%\" in ten days and became a ₹5,728 second booking, or \"repair charges\" appearing for a job with \"no repair as such\", read as a trap rather than a diagnosis. <span class=\"hl\">A named human, and a way back if it goes wrong<\/span> — \"I asked for the same professional for the second service, which was confirmed by the company. However, at the last minute, a new professional was allocated\", and \"no service person came still now after complaint raised\". The same proof-of-quality instinct works in reverse when it is delivered: \"they conducted a thorough quality inspection via video, which demonstrated their attention to detail\". Honest limit: ${pctChurn()} of these ${cust.length} customer records come from complaint venues, so trust the shape of these three expectations, not their frequency.", "2": "They decide on two clocks, not one, and this is the most actionable pattern in the corpus. <span class=\"hl\">Event triggers<\/span> are lumpy and high-value: moving house (\"both times I've moved houses in the past few years, I booked this service\"), something breaking (\"booked this AC repair 4 days in advance\"), or a household change (\"Has anyone hired the househelp from UrbanCompany/Pronto/Snabbit?\"). <span class=\"hl\">Calendar triggers<\/span> are rhythmic and repeatable: \"I even get my hair cut from urban clap every 3 months along with a hair spa\", \"I also use it bi-annually for a general deep clean\", \"planning to book again next week\". Because the trigger is urgency in repair jobs, a missed slot there is close to unrecoverable, while a missed rhythm simply moves the household to the neighbourhood technician. The company's own data points the same way — InstaHelp households \"open the app far more often than a core services customer\", and roughly 45% of new users in those micro-markets arrive through it. What follows is a two-calendar CRM: one keyed to life events, one keyed to each household's own observed rhythm.", "3": "They turn to four substitution sets, and only one of them is a rival app. <span class=\"hl\">The same professional, off-platform<\/span> is the biggest one — \"when I found the right guy, that was it\" — because the relationship is portable and leaves with the partner when the platform overrides it. <span class=\"hl\">The building ecosystem<\/span> is next: \"talk to your flat care taker… they can help you with some local helpers… I do that sometimes\", said by a heavy app user. <span class=\"hl\">Local servicemen and the employer's technician<\/span> take repair work on price and predictability: \"now only depend on our office technician even if its delayed a bit\". <span class=\"hl\">Other platforms<\/span> — Pronto and Snabbit — appear only for household help, where availability decides. Across the whole sample the channels named are ${ch}. The practical consequence is that the real competitive risk is not a platform but the portability of one good professional, so any matching logic that overrides a confirmed same-professional request is a churn feature.", "4": "They describe it as a story about <i>consistency<\/i>, not about price or features, and the split between return and churn language is stark. Returners talk about a person and a rhythm: \"I am a regular user of UC hair cut and massage\", \"I have NEVER been disappointed by UC over all these years\", and crucially they forgive: \"except for one bathroom cleaning guy… everyone else was great\". Non-returners talk about a broken promise and a silence: \"Never again\", \"no one came and no phone for cancellation\", \"polite apologies but no real solutions\", \"they keep promising to 'escalate the issue'\". The five drivers carrying the most weighted evidence are ${top}. One asymmetry matters most: recovery records are overwhelmingly churn stories (${drv(\"recovery_after_failure\").n_churn} against ${drv(\"recovery_after_failure\").n_return}), so what customers describe is less the original failure than what the company did next. Caveat: these are words chosen by people who bothered to write, so the ranking is directional.", "5": "Outside the app they use a local provider, their building or society ecosystem, the technician their employer provides, a rival platform, or they simply buy a new product instead of repairing — and the striking finding is <span class=\"hl\">coexistence rather than substitution<\/span>. The same person who says \"I have booked endless services via UC\" also says \"talk to your flat care taker… I do that sometimes\", and the person who churned from AC repair moved to \"our office technician even if its delayed a bit\" rather than to another app. Named channels across the sample: ${rows}. Two things they explicitly do <i>not<\/i> do are trust the review system (\"It's mostly fake ratings\") and pay a visible platform commission (\"urban clap takes like 66% cut from the amount you pay\"), which is used as a reason to prefer the local provider. So channel choice should be modelled per job, not per customer: a loyal household can be a loyal app user and a loyal local-helper user in the same month.", "6": "In their own accounts, returners have <span class=\"hl\">one professional and one rhythm<\/span>; non-returners have <span class=\"hl\">a broken promise and a silence<\/span>. Returners: \"when I found the right guy, that was it\", \"I even get my hair cut from urban clap every 3 months\", and they forgive a single bad job — \"Apart from that one experience, I've been quite happy\". Non-returners: they lose a professional the platform had already given them (\"I asked for the same professional… at the last minute, a new professional was allocated\", \"I booked one lady that was ok previously so they changed it again without letting me know\"), their complaint goes quiet (\"no service person came still now after complaint raised\", \"For 5 days, no senior has called\"), or they stop believing the ratings (\"I booked a professional (with 4.95 rating)\" — and it was the worst outcome). The company's own cohort data agrees with the return side: the Sep'25 cohort reached ${gt[0].value}% of its first-year value in year two, against ${gt[1].value}% for the Sep'23 cohort. The honest gap is the silent non-returner, who wrote nothing at all.", "7": "Category is the only cut this sample can honestly support, and it splits cleanly. ${rows}. Salon and deep cleaning are return-heavy because they are rhythmic and low-risk; appliance repair, water purifier and painting are churn-only in this corpus because a diagnosis is distrusted and a failed revisit ends the relationship. City shows only a weak signal — return stories concentrate in Bangalore's salon and cleaning habit, churn in repair and in Tier-2 where the app's promise and the delivered job diverge most, and one reviewer contrasts two cities in a single post (\"In Gurgaon sector 91… in Bangalore for 4 years not even once\"). Household type and acquisition channel cannot be answered from public posts: only two weak signals exist (premium-fixture households punish quality failures hardest, and InstaHelp-acquired households are expected to behave differently at ~45% of new users). The company's Tier-2 note points the same way as the repair churn — \"expanding assortment beyond base service SKUs… will be an area of focus\".", "8": "Four needs recur across both categories and cities, which is the filter used here rather than volume. <span class=\"hl\">A reliable way to get the same person again<\/span> — stated outright as a product request: \"it would be great if customers could book their preferred professional for an entire month at a fixed rate… a monthly booking option\". <span class=\"hl\">Recovery with one accountable owner<\/span> — \"I might have been assigned 50 customer service people… and I have repeated my issue 50 times\", plus an AI-only support layer that blocks the fix at the moment of failure. <span class=\"hl\">A price that cannot move at the door<\/span> — the most repeated anger in the corpus and the one with no counter-measure in the company's filings. <span class=\"hl\">Proof, not ratings<\/span> — video inspection builds trust while a 4.95-rated professional delivers the worst outcome. The consistently recurring drivers are ${list}. Scored against the stated metrics, the three strongest are ${top}."}};
+const QS = [[1, "What do customers expect once a booking is complete?"], [2, "How do they decide a home service is needed, and when?"], [3, "Who do they turn to for the same or a different service next time?"], [4, "Why did they book again, or not, in their own words?"], [5, "What do they do outside the app?"], [6, "What separates returners from non-returners?"], [7, "How does this differ by category, city and household?"], [8, "What unmet needs recur consistently?"]];
+
+const $ = s => document.querySelector(s);
+const thread = $("#thread"), input = $("#input"), send = $("#send"), main = $("#main");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const SRC_NAME = {reddit:"Reddit", trustpilot:"Trustpilot", app_store:"App Store", play_store:"Google Play",
+  complaint_site:"Complaint forum", mouthshut:"MouthShut", news_public_post:"Public post / news", shareholder_letter:"UC shareholder letter"};
+
+/* ------------------------------------------------------------------ views */
+function evidenceBase(){
+  const mix = Object.entries(D.src_mix).map(([k,v]) =>
+    `<tr><td><b>${esc(SRC_NAME[k]||k)}</b></td><td>${v}</td><td>${(v/D.n_cust*100).toFixed(0)}%</td></tr>`).join("");
+  const drv = D.drivers.map(d =>
+    `<tr><td><b>${esc(d.label)}</b></td><td>${d.r}</td><td>${d.c}</td><td>${(d.share*100).toFixed(0)}%</td><td>${d.cities}</td><td>${d.cats}</td></tr>`).join("");
+  const cats = D.cats.map(c => `<tr><td>${esc(c.c)}</td><td>${c.n}</td><td>${(c.share*100).toFixed(0)}%</td><td>${c.risk.toFixed(2)}</td></tr>`).join("");
+  const opps = D.opps.map(o => `<tr><td><b>${esc(o.label)}</b></td><td>${esc(o.metric)}</td><td>${o.n}</td><td>${o.lo.toFixed(2)}–${o.hi.toFixed(2)}</td></tr>`).join("");
+  const gt = D.gt.map(g => `<tr><td>${esc(g.metric)}</td><td><b>${esc(g.value)}</b></td><td>${esc(g.source)}</td></tr>`).join("");
+  return `<div class="card">
+    <div class="kicker">Evidence base</div>
+    <h3>What this engine actually read, and how it was coded</h3>
+    <div class="sect"><div class="lbl">Volume</div>
+      <p style="margin:0;font-size:13.5px"><b>${D.n_records}</b> coded records, of which <b>${D.n_cust}</b> are customer voices
+      and the rest are Urban Company's own filings. Collected from public pages only — no logged-in UC page, app screen or private API.</p></div>
+    <div class="sect"><div class="lbl">Sources</div>
+      <table><thead><tr><th>Venue</th><th>Records</th><th>Share</th></tr></thead><tbody>${mix}</tbody></table></div>
+    <div class="sect"><div class="lbl">Coding schema</div>
+      <p style="margin:0;font-size:13px">Every record stores id · source · city · category · journey stage · polarity · decision strength · verbatim quote · drivers · channels used outside the app. A statement about the <i>next</i> booking is weighted 1.0; a statement about the job itself only 0.45, because it is indirect evidence of return.</p></div>
+    <div class="sect"><div class="lbl">Themes, and how they were tested</div>
+      <table><thead><tr><th>Driver</th><th>Return</th><th>Churn</th><th>Return share</th><th>Cities</th><th>Categories</th></tr></thead><tbody>${drv}</tbody></table>
+      <p style="margin:8px 0 0;font-size:12.5px;color:var(--muted)">A driver counts as a <i>consistent</i> unmet need only with at least 2 categories and 2 cities — volume alone never qualifies.</p></div>
+    <div class="sect"><div class="lbl">Scoring</div>
+      <div class="formula">weight = stage × venue_reliability × decision_strength
+need   = 1 − e^(−records)
+spread = 1 + 0.06×(cities−1) + 0.06×(categories−1)
+score_lower = link × need × spread × (1 − return_share/2)
+score_upper = link × need × spread × (1 − max(0, return_share−0.15)/2)</div>
+      <p style="margin:8px 0 0;font-size:12.5px;color:var(--muted)">Complaint venues are discounted (Trustpilot 0.70, Reddit 0.85) because they over-represent anger. This is a prioritisation aid built on coded judgement — not a measurement.</p>
+      <table><thead><tr><th>Opportunity</th><th>Metric it moves</th><th>Records</th><th>Score</th></tr></thead><tbody>${opps}</tbody></table></div>
+    <div class="sect"><div class="lbl">By category</div>
+      <table><thead><tr><th>Category</th><th>Records</th><th>Return share</th><th>Risk</th></tr></thead><tbody>${cats}</tbody></table></div>
+    <div class="sect"><div class="lbl">Urban Company's own numbers (ground truth)</div>
+      <table><thead><tr><th>Metric</th><th>Value</th><th>Source</th></tr></thead><tbody>${gt}</tbody></table></div>
+    <div class="sect"><div class="lbl">What could not be collected</div>
+      <p style="margin:0;font-size:13px">YouTube comments (connector not attached) · Reddit comment threads (bot-challenged; search-indexed snippets only) · Trustpilot full text and its rating distribution (behind a challenge) · the Q2 FY27 earnings-call transcript (the shareholder letter was read in full instead) · the Urban Company app and any logged-in page (out of bounds by the brief).</p></div>
+    <div class="sect"><div class="lbl">Bias, stated</div>
+      <p style="margin:0;font-size:13px"><b>${D.churn} of ${D.n_cust}</b> customer records are churn stories (${(D.churn/D.n_cust*100).toFixed(0)}%) — a property of Reddit, Trustpilot and complaint forums, not of Urban Company. Every share is therefore a range. And a customer who booked once and quietly left wrote nothing: they cannot appear here at all. Urban Company's cohort retention is the only proxy for them.</p></div>
+  </div>`;
+}
+
+/* ------------------------------------------------------------------ routing */
+function route(t){
+  const raw = t.toLowerCase();
+  const s = " " + raw.replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ") + " ";
+  const has = (...w) => w.some(x => s.includes(" " + x + " ") || s.includes(" " + x + "s "));
+  // most specific intents first; each answer keyword list is checked before the generic verbs
+  if (has("competitor","housejoy","nobroker","sulekha","justdial","alternative","alternatives","versus","vs","rival")) return "comp";
+  if (has("data","source","sources","evidence","record","records","method","corpus","how many")) return "base";
+  if (has("separate","separates","returner","returners","churn","churner","churners","loyal","retain","retention","difference","differences")) return 6;
+  if (has("outside","whatsapp","neighbour","neighbours","neighbor","neighbors","local","family","referral","referrals","diy","relative","relatives","caretaker","building")) return 5;
+  if (has("city","cities","categor","categories","household","households","segment","segments","differ","differs","differently","acquisition","found","discovered")) return 7;
+  if (has("unmet","gap","gaps","opportunit","opportunities","friction","missing")) return 8;
+  if (has("expect","expects","expectation","expectations","after","post","guarantee","warranty","promise","once the booking")) return 1;
+  if (/\bhow (do|did|does) (they|customers|people|a customer) (decide|know|realise)/.test(raw)) return 2;
+  if (has("decide","decides","decided","decision","trigger","triggers","remind","reminds","realise","needed","need a service","when do")) return 2;
+  if (has("again","rebook","re-book","repeat","switch","turn to","turns to","next time","same professional","same service")) return 3;
+  if (has("why","reason","reasons","words","quote","quotes","describe","describes","explain")) return 4;
+  if (has("should i","worth it","suitable","book","booking","cheaper","safe","advice","what do i do","cancel","refund")) return "cust";
+  return null;
+}
+
+function answerHTML(n){
+  const body = D.answers[n];
+  return `<div class="card">
+    <div class="kicker">Discovery question ${n} of 8</div>
+    <h3>${esc(QS.find(q=>q[0]===n)[1])}</h3>
+    <div class="sect"><div class="lbl">Direct answer · key findings · evidence</div>${body}</div>
+    <div class="sect"><div class="lbl">Evidence type</div>
+      <span class="tag sky">Direct evidence — quotations shown verbatim</span>
+      <span class="tag amber">Observed pattern — coded across records</span>
+      <span class="tag">Interpretation — the engine's reading, not a customer's claim</span></div>
+    <div class="sect"><div class="lbl">What it means</div>
+      <p style="margin:0;font-size:13.5px">This is the answer to give a product team, not a verdict on Urban Company. It is drawn from a complaint-heavy public corpus and says nothing about customers who left silently.</p></div>
+    <div class="sect"><div class="lbl">Limitations</div>
+      <p style="margin:0;font-size:13.5px">Public reviews cannot establish anyone's actual 90-day repeat-booking status. Stated intention to return is not repeat booking, and no record here is verified against booking data. Where a share is given it is a share of <b>this corpus</b> (${D.n_cust} customer voices), never of Urban Company's customer base.</p></div>
+  </div>`;
+}
+
+function competitorHTML(){
+  return `<div class="card">
+    <div class="kicker">Competitor view</div>
+    <h3>Where the alternatives actually win, in customers' own accounts</h3>
+    <div class="sect"><div class="lbl">What the corpus supports</div>
+    <table><thead><tr><th>Alternative</th><th>What customers say it does better</th><th>Evidence</th></tr></thead><tbody>
+      <tr><td><b>Local provider</b></td><td>No commission, known to the household, reachable on WhatsApp, price agreed face to face</td><td>Named in the corpus as the channel customers leave for</td></tr>
+      <tr><td><b>Neighbour / caretaker</b></td><td>Faster for a small job; the building's own network vouches for the person</td><td>R09 — "talk to your flat care taker… they can help you with some local helpers"</td></tr>
+      <tr><td><b>Other platforms</b> (Snabbit, Pronto, Housejoy, NoBroker, Sulekha, Justdial)</td><td>Availability in a specific locality when UC has none</td><td>X35 — no house help available "via Snabbit, Pronto, Urban Company" in the same area</td></tr>
+      <tr><td><b>DIY</b></td><td>Cost, and control over who enters the home</td><td>Present but thinly evidenced in this corpus</td></tr>
+    </tbody></table></div>
+    <div class="sect"><div class="lbl">What the corpus does not support</div>
+      <p style="margin:0;font-size:13.5px">No competitor price, market share, city coverage or feature comparison can be established from customer posts, so none is given here. Any such comparison needs current company websites, checked on the day and dated.</p></div>
+    <div class="sect"><div class="lbl">Limitations</div>
+      <p style="margin:0;font-size:13.5px">These are alternatives customers <i>named</i>, not a measured share of switching. Nobody in the corpus was asked what share of their home services they give to each channel.</p></div>
+  </div>`;
+}
+
+function customerHTML(){
+  return `<div class="card">
+    <div class="kicker">Customer view</div>
+    <h3>If you are the one booking, this is what the evidence says to watch</h3>
+    <div class="sect"><div class="lbl">Before you book</div>
+      <p style="margin:0;font-size:13.5px">Ask what happens if the job is not done as scoped, and get the scope in writing in the chat. Check that the listing describes a service the network can actually deliver — X31 shows a listing that sold a "geyser connection leakage repair" that technicians then cancelled on sight.</p></div>
+    <div class="sect"><div class="lbl">Who to expect</div>
+      <p style="margin:0;font-size:13.5px">Ratings do not predict the outcome: S04 booked a 4.95-rated professional and called it the worst experience. If you have had a good professional before, ask for that person by name and confirm the allocation in the app before the visit.</p></div>
+    <div class="sect"><div class="lbl">If it goes wrong</div>
+      <p style="margin:0;font-size:13.5px">A single bad job does not have to end the relationship — R08 and A10 both kept booking after one failure. What does end it is a resolution that loops: "I might have been assigned 50 customer service people… and I have repeated my issue 50 times."</p></div>
+    <div class="sect"><div class="lbl">Limitations</div>
+      <p style="margin:0;font-size:13.5px">This is not advice from Urban Company and not a guarantee. It reflects what customers in a complaint-heavy public corpus reported.</p></div>
+  </div>`;
+}
+
+function refusalHTML(t){
+  const list = QS.map(q => `<li><b>${q[0]}.</b> ${esc(q[1])}</li>`).join("");
+  return `<div class="card"><h3>That one sits outside what this engine answers</h3>
+    <p style="margin:6px 0 0;font-size:13.5px">This build is the discovery engine for eight specific customer-behaviour questions. Here they are:</p>
+    <ol style="font-size:13px;padding-left:18px;margin:8px 0 0">${list}</ol>
+    <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">Ask any of them in your own words and you will get the evidence behind it.</p></div>`;
+}
+
+/* ------------------------------------------------------------------ chat */
+function push(html, me){
+  const d = document.createElement("div");
+  d.className = "msg" + (me ? " me" : "");
+  d.innerHTML = `<div class="bub">${html}</div>`;
+  if (!me) d.innerHTML = html.startsWith("<div class=\"card\"") ? html : `<div class="bub">${html}</div>`;
+  thread.appendChild(d);
+  scroll();
+}
+function typing(){
+  const d = document.createElement("div");
+  d.className = "msg"; d.id = "typing";
+  d.innerHTML = `<div class="card" style="padding:0"><div class="typing"><i></i><i></i><i></i></div></div>`;
+  thread.appendChild(d); scroll();
+}
+function scroll(){ main.scrollTop = main.scrollHeight; }
+
+function ask(t){
+  push(esc(t), true);
+  typing();
+  setTimeout(() => {
+    const ty = document.getElementById("typing"); if (ty) ty.remove();
+    const r = route(t);
+    if (r === "base") push(evidenceBase());
+    else if (r === "comp") push(competitorHTML());
+    else if (r === "cust") push(customerHTML());
+    else if (typeof r === "number") push(answerHTML(r));
+    else push(refusalHTML(t));
+  }, 380 + Math.random() * 260);
+}
+
+function submit(){
+  const t = input.value.trim(); if (!t) return;
+  input.value = ""; input.style.height = "auto";
+  ask(t);
+}
+send.onclick = submit;
+input.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); submit(); } });
+input.addEventListener("input", () => { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 130) + "px"; });
+
+/* ------------------------------------------------------------------ start */
+function home(){
+  thread.innerHTML = "";
+  const chips = QS.map(q => `<button class="chip" data-q="${q[0]}"><b>${q[0]}</b>${esc(q[1])}</button>`).join("");
+  thread.innerHTML = `<div class="card" style="margin-bottom:14px">
+      <div class="kicker">Urban Company discovery engine</div>
+      <h3>Ask a question in your own words</h3>
+      <p style="margin:6px 0 0;font-size:13.5px;color:var(--muted)">Built from ${D.n_records} coded records across ${Object.keys(D.src_mix).length} public venues — app stores, Reddit, Trustpilot, complaint forums and Urban Company's own shareholder letters. No account, no keys, no Urban Company data.</p>
+      <p style="margin:6px 0 0;font-size:13.5px;color:var(--muted)">You can also ask a competitor question, a "should I book this" question, or tap <b>Evidence base</b> to see the method.</p>
+    </div>
+    <div class="chips">${chips}</div>`;
+  thread.querySelectorAll(".chip").forEach(b => b.onclick = () => ask(QS.find(q => q[0] == b.dataset.q)[1]));
+  main.scrollTop = 0;
+}
+$("#btnReset").onclick = home;
+$("#btnBase").onclick = () => push(evidenceBase());
+home();
+input.focus();
+</script>
+</body></html>
